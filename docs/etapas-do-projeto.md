@@ -1,0 +1,163 @@
+# Etapas do projeto
+
+## Como acompanhar
+
+Marcar uma etapa como concluída somente quando sua entrega e seus critérios estiverem atendidos. A escrita do artigo acompanha o desenvolvimento; a etapa final de documentação será de revisão e consolidação.
+
+## 1. Consolidar os requisitos
+
+- [ ] Revisar o [escopo aprovado](escopo.md).
+- [ ] Numerar os requisitos funcionais e as regras de negócio.
+- [ ] Resolver os pontos pendentes de comportamento.
+- [ ] Definir os fluxos de uso e dividir as responsabilidades da equipe.
+
+**Entrega:** requisitos documentados e exemplos dos principais fluxos.
+
+**Conclusão:** há critérios claros para verificar cada funcionalidade, incluindo casos de erro.
+
+## 2. Modelar o banco
+
+- [ ] Detalhar as dez tabelas propostas e validar sua necessidade.
+- [ ] Definir atributos, tipos, obrigatoriedade, valores padrão e unicidade.
+- [ ] Definir chaves primárias, estrangeiras, cardinalidades e regras de exclusão.
+- [ ] Construir o diagrama no Workbench e o dicionário de dados.
+- [ ] Conferir se o modelo suporta os fluxos e relatórios.
+
+**Entrega:** modelo do banco, diagrama exportado e dicionário de dados.
+
+**Conclusão:** relacionamentos e restrições estão explícitos e não há dados duplicados sem justificativa.
+
+## 3. Preparar o projeto e o ambiente
+
+- [ ] Confirmar acesso ao MySQL local na porta informada, 3306.
+- [ ] Criar estrutura de backend, frontend e testes conforme a [arquitetura aprovada](arquitetura.md).
+- [ ] Configurar ambiente Python, dependências e variáveis de ambiente.
+- [ ] Configurar conexão com MySQL sem versionar credenciais.
+- [ ] Documentar instalação e execução local.
+
+**Entrega:** estrutura inicial executável e instruções de configuração.
+
+**Conclusão:** backend inicia e consegue acessar um banco próprio do projeto.
+
+## 4. Construir e popular o banco
+
+- [ ] Escrever scripts SQL de criação, restrições e índices.
+- [ ] Inserir dados fictícios consistentes.
+- [ ] Preparar uma forma documentada de recriar a base de demonstração.
+- [ ] Verificar integridade referencial e restrições.
+
+**Entrega:** scripts de estrutura e população.
+
+**Conclusão:** o banco pode ser criado e populado em um ambiente vazio seguindo as instruções.
+
+## 5. Implementar os cadastros
+
+- [ ] Implementar cadastros de pacientes, profissionais, especialidades e consultórios.
+- [ ] Implementar vínculos entre profissionais e especialidades.
+- [ ] Oferecer consulta, alteração, inativação e exclusão quando permitida.
+- [ ] Validar dados obrigatórios, duplicidade e referências inexistentes.
+
+**Entrega:** endpoints dos cadastros e consultas necessárias.
+
+**Conclusão:** os fluxos de CRUD funcionam e os vínculos históricos são preservados.
+
+## 6. Implementar a agenda
+
+- [ ] Implementar disponibilidade semanal e bloqueios excepcionais.
+- [ ] Implementar agendamento e consulta da agenda.
+- [ ] Implementar confirmação, cancelamento, realização e falta.
+- [ ] Implementar reagendamento.
+
+**Entrega:** fluxo de agenda acessível pela API.
+
+**Conclusão:** é possível percorrer o ciclo da consulta respeitando as transições definidas.
+
+## 7. Validar conflitos e preservar histórico
+
+Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas para depois dela.
+
+- [ ] Impedir sobreposição para paciente, profissional e consultório.
+- [ ] Validar disponibilidade e bloqueios considerando o intervalo completo.
+- [ ] Permitir horários consecutivos e reutilização de horários cancelados.
+- [ ] Registrar histórico de reagendamentos de forma consistente com a alteração.
+- [ ] Testar limites de horário, cancelamentos e tentativas concorrentes de reserva.
+
+**Entrega:** regras de negócio implementadas e testes dos cenários relevantes.
+
+**Conclusão:** operações inválidas são rejeitadas sem alterações parciais no banco.
+
+## 8. Implementar acesso e interface
+
+- [ ] Implementar login individual e proteção das operações.
+- [ ] Vincular o usuário autenticado às operações que exigem autoria.
+- [ ] Construir telas de cadastros, agenda e detalhes da consulta.
+- [ ] Integrar frontend e API.
+- [ ] Mostrar validações, estados vazios e erros de forma compreensível.
+
+**Entrega:** aplicação utilizável pelo navegador.
+
+**Conclusão:** a recepção executa os fluxos principais pelas telas e a autoria não depende de um identificador livre enviado pelo cliente.
+
+## 9. Construir os relatórios
+
+- [ ] Definir contagens, denominadores das taxas e tratamento das situações.
+- [ ] Implementar agenda por dia e profissional.
+- [ ] Implementar atendimentos por especialidade.
+- [ ] Implementar taxas de cancelamento e falta por período.
+- [ ] Documentar os SQLs com filtros, JOINs e agrupamentos.
+
+**Entrega:** relatórios na interface e consultas explicadas.
+
+**Conclusão:** resultados conferem com os dados fictícios, inclusive períodos sem registros.
+
+## 10. Validar o sistema completo
+
+- [ ] Percorrer os fluxos de ponta a ponta pelas telas.
+- [ ] Corrigir falhas de integração e comportamento.
+- [ ] Verificar instalação seguindo a documentação.
+- [ ] Preparar dados e cenários estáveis para apresentação.
+
+**Entrega:** versão pronta para demonstração.
+
+**Conclusão:** os cenários de apresentação funcionam e a base pode ser restaurada para o ensaio seguinte.
+
+## 11. Finalizar o artigo
+
+- [ ] Consolidar introdução, problema, objetivo e definição do sistema.
+- [ ] Inserir modelagem e dicionário atualizados.
+- [ ] Explicar criação do banco, INSERT, SELECT com JOIN, UPDATE e DELETE.
+- [ ] Descrever resultados, dificuldades e considerações finais.
+- [ ] Revisar referências e formatação científica exigida pelo professor.
+- [ ] Conferir coerência entre artigo, banco e sistema implementado.
+
+**Entrega:** artigo revisado.
+
+**Conclusão:** os itens do enunciado estão contemplados e os exemplos SQL correspondem à versão final.
+
+## 12. Preparar a apresentação
+
+- [ ] Montar slides e distribuir as falas.
+- [ ] Preparar roteiro com cadastro, consulta, conflito, reagendamento, cancelamento e relatório.
+- [ ] Demonstrar e explicar operações SQL no Workbench.
+- [ ] Ensaiar no ambiente de apresentação e conferir softwares disponíveis.
+- [ ] Manter cópia local dos scripts, documentos e dados fictícios.
+
+**Entrega:** slides, roteiro e ambiente de demonstração preparado.
+
+**Conclusão:** a equipe consegue apresentar e explicar o modelo e as operações sem depender de improviso.
+
+## Cronograma sugerido
+
+Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunciado, 23/11/2026, ainda depende de confirmação.
+
+| Período | Foco |
+|---|---|
+| 29/10 a 03/11 | Requisitos, modelagem e preparação do ambiente |
+| 04/11 a 10/11 | Banco, cadastros e agenda com regras e testes |
+| 11/11 a 16/11 | Acesso, frontend, integração e relatórios |
+| 17/11 a 20/11 | Validação completa e fechamento do artigo |
+| 21/11 a 22/11 | Ensaio e margem para ajustes |
+
+## Próxima ação
+
+Detalhar os requisitos da etapa 1 e, em seguida, definir os campos e relacionamentos da etapa 2. Nenhuma etapa de implementação está concluída neste momento.

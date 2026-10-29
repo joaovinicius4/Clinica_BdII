@@ -1,0 +1,97 @@
+# Escopo e decisões
+
+## Objetivo
+
+Organizar os agendamentos de uma clínica médica com várias especialidades e uma única unidade. A recepção opera o sistema por meio de contas individuais.
+
+O projeto será desenvolvido do zero. O projeto antigo de agendamento não será utilizado como base.
+
+## Tecnologias
+
+- Backend: Python com FastAPI.
+- Banco de dados: MySQL.
+- Ferramenta de acesso e administração: MySQL Workbench.
+- Frontend: React com TypeScript e Vite.
+- Arquitetura: backend monolítico modular em camadas, com frontend separado e SQL explícito nos repositórios. Ver [arquitetura](arquitetura.md).
+- Ambiente local: o usuário informa já ter utilizado MySQL na porta 3306 pelo Workbench e pelo terminal. A conexão ainda precisa ser verificada.
+
+## Funcionalidades aprovadas
+
+- Login individual dos operadores da recepção.
+- Cadastro e manutenção de pacientes, profissionais, especialidades e consultórios.
+- Associação de várias especialidades a um profissional.
+- Duração padrão de consulta por profissional.
+- Configuração de disponibilidade semanal dos profissionais.
+- Bloqueios excepcionais, como férias e ausências.
+- Agendamento, confirmação, reagendamento e cancelamento de consultas.
+- Registro de consulta realizada ou falta.
+- Histórico de reagendamentos com identificação do operador.
+- Relatórios com filtros por período e demais critérios pertinentes.
+
+## Regras de negócio aprovadas
+
+1. Cada agendamento identifica paciente, profissional, especialidade e consultório.
+2. A especialidade escolhida deve estar vinculada ao profissional.
+3. O intervalo completo da consulta deve respeitar a disponibilidade do profissional e seus bloqueios.
+4. Não pode haver sobreposição de consultas para o mesmo paciente, profissional ou consultório.
+5. Horários consecutivos são permitidos: uma consulta pode começar quando outra termina.
+6. Consultas canceladas liberam o horário.
+7. As situações previstas são: agendado, confirmado, realizado, cancelado e falta.
+8. Reagendamento é uma alteração de horário, não uma situação da consulta.
+9. O histórico de reagendamentos preserva início e fim anteriores e novos, momento da alteração e operador responsável.
+10. Cadastros com histórico são inativados. A exclusão definitiva fica restrita a registros sem vínculos.
+
+## Estrutura inicial do banco
+
+Esta lista é uma proposta lógica. Campos, tipos, chaves e restrições serão detalhados na modelagem.
+
+| Tabela | Responsabilidade |
+|---|---|
+| pacientes | Identificação e contato dos pacientes |
+| profissionais | Dados dos médicos e duração padrão das consultas |
+| especialidades | Especialidades oferecidas |
+| profissional_especialidade | Associação entre profissionais e especialidades |
+| disponibilidades | Dias e faixas de horário semanais de cada profissional |
+| bloqueios_profissional | Intervalos excepcionais de indisponibilidade |
+| consultorios | Salas compartilhadas de atendimento |
+| usuarios | Contas dos operadores da recepção |
+| agendamentos | Dados da consulta e vínculos com os cadastros |
+| historico_reagendamentos | Alterações de horário e operador responsável |
+
+## Relatórios previstos
+
+- Agenda por dia e profissional.
+- Quantidade de atendimentos por especialidade.
+- Taxas de cancelamento e falta por período.
+
+As fórmulas das taxas e o significado de cada contagem serão definidos antes da implementação dos relatórios.
+
+## Fora do escopo atual
+
+- Prontuário e receitas.
+- Pagamentos, faturamento e convênios.
+- Autoagendamento e acesso do paciente.
+- Múltiplas unidades.
+
+## Pontos a detalhar
+
+- Campos, obrigatoriedade e unicidade dos cadastros.
+- Transições permitidas entre situações de consulta e regras para datas passadas.
+- Efeito da alteração da disponibilidade ou criação de bloqueios sobre consultas já marcadas.
+- Conteúdo completo do histórico quando um reagendamento também muda profissional ou sala.
+- Organização visual das telas.
+- Integrantes e distribuição de responsabilidades da equipe.
+
+## Requisitos acadêmicos de referência
+
+Conforme o PDF do enunciado fornecido pelo usuário:
+
+- Pelo menos quatro tabelas relacionais e um CRUD funcional.
+- Modelagem por diagrama entidade-relacionamento ou UML e dicionário de dados.
+- SQL de criação e exemplos explicados de inserção, consulta, alteração e exclusão, incluindo junções.
+- Dados fictícios e demonstração do funcionamento com explicação das operações SQL.
+- Artigo científico com introdução, definição do sistema, modelagem, implementação, resultados e referências.
+- Equipe com até três integrantes; avaliação de 20 pontos, divididos entre escrita e apresentação.
+- Entrega e apresentação previstas para 23/11/2026, ainda a confirmar com o professor.
+
+O cabeçalho do enunciado informa Banco de Dados I, enquanto o projeto foi apresentado pelo usuário como BD2. Confirmar a identificação antes da versão final do artigo.
