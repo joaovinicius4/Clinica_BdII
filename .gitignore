@@ -64,3 +64,5 @@ backups/
 # Backups do MySQL Workbench (modelos .mwb permanecem versionados)
 *.mwb.bak
 *.mwb~
+
+docs/modelagem.mwb

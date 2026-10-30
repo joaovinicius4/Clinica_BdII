@@ -96,6 +96,8 @@ Neste projeto, React atende à apresentação, as rotas exercem um papel semelha
 
 ## Detalhes ainda pendentes
 
+O ambiente planejado de apresentação é um Arduino UNO Q com frontend compilado, API e MySQL, sujeito à validação técnica. Ver [plano de implantação](implantacao-uno-q.md) para rede, testes e contingência.
+
 - Driver MySQL e estratégia de gerenciamento de conexões.
 - Mecanismo de autenticação e armazenamento seguro de senhas.
 - Estratégia de controle de concorrência nos agendamentos.

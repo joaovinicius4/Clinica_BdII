@@ -34,6 +34,7 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 - [ ] Configurar ambiente Python, dependências e variáveis de ambiente.
 - [ ] Configurar conexão com MySQL sem versionar credenciais.
 - [ ] Documentar instalação e execução local.
+- [ ] Realizar a prova de viabilidade do [servidor UNO Q](implantacao-uno-q.md): MySQL, FastAPI e acesso por outro aparelho na rede local.
 
 **Entrega:** estrutura inicial executável e instruções de configuração.
 
@@ -116,6 +117,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Corrigir falhas de integração e comportamento.
 - [ ] Verificar instalação seguindo a documentação.
 - [ ] Preparar dados e cenários estáveis para apresentação.
+- [ ] Implantar o sistema no UNO Q e executar testes de carga e acesso pela rede conforme o [plano de implantação](implantacao-uno-q.md).
 
 **Entrega:** versão pronta para demonstração.
 
@@ -141,6 +143,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Demonstrar e explicar operações SQL no Workbench.
 - [ ] Ensaiar no ambiente de apresentação e conferir softwares disponíveis.
 - [ ] Manter cópia local dos scripts, documentos e dados fictícios.
+- [ ] Ensaiar no UNO Q e no roteador Wi-Fi local, conferir acesso da turma por URL/QR Code e preparar alternativa no notebook.
 
 **Entrega:** slides, roteiro e ambiente de demonstração preparado.
 

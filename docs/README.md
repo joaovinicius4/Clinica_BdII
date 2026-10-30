@@ -5,6 +5,7 @@ Sistema de agendamento para uma clínica médica, desenvolvido do zero para o Se
 - [Etapas do projeto](etapas-do-projeto.md): sequência de execução, entregas, critérios de conclusão e cronograma sugerido.
 - [Escopo e decisões](escopo.md): funcionalidades aprovadas, regras de negócio e estrutura inicial do banco.
 - [Arquitetura](arquitetura.md): organização do backend e frontend, responsabilidades das camadas e justificativa das escolhas.
+- [Implantação no UNO Q](implantacao-uno-q.md): servidor local, rede Wi-Fi, testes de carga e preparação da apresentação.
 
 ## Situação atual
 
