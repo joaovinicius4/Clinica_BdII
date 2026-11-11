@@ -17,9 +17,9 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 2. Modelar o banco
 
-- [ ] Detalhar as dez tabelas propostas e validar sua necessidade.
-- [ ] Definir atributos, tipos, obrigatoriedade, valores padrão e unicidade.
-- [ ] Definir chaves primárias, estrangeiras, cardinalidades e regras de exclusão.
+- [x] Detalhar as dez tabelas propostas e validar sua necessidade.
+- [x] Definir atributos, tipos, obrigatoriedade, valores padrão e unicidade.
+- [x] Definir chaves primárias, estrangeiras, cardinalidades e regras de exclusão.
 - [ ] Construir o diagrama no Workbench e o dicionário de dados.
 - [ ] Conferir se o modelo suporta os fluxos e relatórios.
 
@@ -34,7 +34,6 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 - [ ] Configurar ambiente Python, dependências e variáveis de ambiente.
 - [ ] Configurar conexão com MySQL sem versionar credenciais.
 - [ ] Documentar instalação e execução local.
-- [ ] Realizar a prova de viabilidade do [servidor UNO Q](implantacao-uno-q.md): MySQL, FastAPI e acesso por outro aparelho na rede local.
 
 **Entrega:** estrutura inicial executável e instruções de configuração.
 
@@ -42,10 +41,10 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 4. Construir e popular o banco
 
-- [ ] Escrever scripts SQL de criação, restrições e índices.
-- [ ] Inserir dados fictícios consistentes.
-- [ ] Preparar uma forma documentada de recriar a base de demonstração.
-- [ ] Verificar integridade referencial e restrições.
+- [x] Escrever scripts SQL de criação, restrições e índices.
+- [x] Inserir dados fictícios consistentes.
+- [x] Preparar uma forma documentada de recriar a base de demonstração.
+- [x] Verificar integridade referencial e restrições.
 
 **Entrega:** scripts de estrutura e população.
 
@@ -117,7 +116,6 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Corrigir falhas de integração e comportamento.
 - [ ] Verificar instalação seguindo a documentação.
 - [ ] Preparar dados e cenários estáveis para apresentação.
-- [ ] Implantar o sistema no UNO Q e executar testes de carga e acesso pela rede conforme o [plano de implantação](implantacao-uno-q.md).
 
 **Entrega:** versão pronta para demonstração.
 
@@ -143,7 +141,6 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Demonstrar e explicar operações SQL no Workbench.
 - [ ] Ensaiar no ambiente de apresentação e conferir softwares disponíveis.
 - [ ] Manter cópia local dos scripts, documentos e dados fictícios.
-- [ ] Ensaiar no UNO Q e no roteador Wi-Fi local, conferir acesso da turma por URL/QR Code e preparar alternativa no notebook.
 
 **Entrega:** slides, roteiro e ambiente de demonstração preparado.
 
@@ -163,4 +160,18 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 ## Próxima ação
 
-Detalhar os requisitos da etapa 1 e, em seguida, definir os campos e relacionamentos da etapa 2. Nenhuma etapa de implementação está concluída neste momento.
+Preparar um backup da base local e verificar sua restauração em um schema novo e separado. Depois, preparar o backend e implementar os cadastros. Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
+
+## Acompanhamento da modelagem — 30/10/2026
+
+As dez tabelas foram desenhadas no Workbench e o arquivo foi inspecionado. A [revisão](revisao-modelagem.md) registra correções pendentes. A etapa 2 permanece aberta: faltam ajustes, restrições, dicionário de dados e validação final. Próxima ação: corrigir o modelo e conferir o SQL exportado.
+
+## Verificação do banco — 05/11/2026
+
+Migração 001 e seed executados em schema novo bdii_test_20261105_estrutura, em MySQL 9.6 temporário com diretório exclusivo tmp/mysql-validacao-20261105 e porta 13316. Instância encerrada ao final, dados de teste preservados localmente. Nenhum banco da porta 3306 foi acessado. Conferidos 10 tabelas e 14 CHECKs ativos; 23 casos inválidos rejeitados, múltiplos históricos, rollback após falha no histórico e exemplos JOIN/CRUD. Etapa 4 verificada em ambiente vazio; instalação no servidor de demonstração continua pendente. Não foram executados testes de serviço ou concorrência, pois a API ainda não existe.
+
+## Exercícios no servidor local — 10/11/2026
+
+Usuário criou o schema no Workbench e demonstrou dados da agenda, JOIN, histórico, UPDATE e INSERT/DELETE. Evidências e limites registrados na [conferência local](conferencia-banco-local.md). Criado backend/sql/seeds/conferencia_final.sql no formato dos exercícios salvos para conferir dez tabelas e quatorze CHECKs ativos. Resultados dessa conferência ainda pendentes; não marcar a verificação final local como concluída antes de recebê-los.
+
+Na conferência posterior, a imagem mostrou as contagens de 2 pacientes, 3 agendamentos e 2 históricos e a lista de 14 CHECKs. O usuário confirmou os totais de tabelas e CHECKs ativos e informou a conferência das FKs, sem imagens desses totais ou das regras das FKs. Backup e restauração ainda pendentes.

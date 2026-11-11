@@ -51,8 +51,8 @@ Esta lista é uma proposta lógica. Campos, tipos, chaves e restrições serão 
 | profissionais | Dados dos médicos e duração padrão das consultas |
 | especialidades | Especialidades oferecidas |
 | profissional_especialidade | Associação entre profissionais e especialidades |
-| disponibilidades | Dias e faixas de horário semanais de cada profissional |
-| bloqueios_profissional | Intervalos excepcionais de indisponibilidade |
+| disponibilidade | Dias e faixas de horário semanais de cada profissional |
+| bloqueios_profissionais | Intervalos excepcionais de indisponibilidade |
 | consultorios | Salas compartilhadas de atendimento |
 | usuarios | Contas dos operadores da recepção |
 | agendamentos | Dados da consulta e vínculos com os cadastros |
@@ -78,7 +78,7 @@ As fórmulas das taxas e o significado de cada contagem serão definidos antes d
 - Campos, obrigatoriedade e unicidade dos cadastros.
 - Transições permitidas entre situações de consulta e regras para datas passadas.
 - Efeito da alteração da disponibilidade ou criação de bloqueios sobre consultas já marcadas.
-- Conteúdo completo do histórico quando um reagendamento também muda profissional ou sala.
+- Caso futuramente se permita trocar profissional, especialidade ou sala no reagendamento, ampliar o histórico antes de implementar essa mudança.
 - Organização visual das telas.
 - Integrantes e distribuição de responsabilidades da equipe.
 
@@ -95,3 +95,7 @@ Conforme o PDF do enunciado fornecido pelo usuário:
 - Entrega e apresentação previstas para 23/11/2026, ainda a confirmar com o professor.
 
 O cabeçalho do enunciado informa Banco de Dados I, enquanto o projeto foi apresentado pelo usuário como BD2. Confirmar a identificação antes da versão final do artigo.
+
+## Definições do banco — 05/11/2026
+
+Reagendamento nesta versão altera somente início/fim. Preserva paciente, profissional, especialidade e consultório, conforme a regra de alteração de horário. Dia da semana: 1 segunda-feira a 7 domingo; duração da consulta em minutos. Datas e horas representam o horário local da clínica, America/Sao_Paulo. Chaves naturais e limites estão no [dicionário](dicionario-de-dados.md); scripts e verificações no [guia do banco](banco-de-dados.md).
