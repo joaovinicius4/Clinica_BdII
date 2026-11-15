@@ -31,6 +31,18 @@ MySQL
 
 O backend é uma única aplicação FastAPI. Seus módulos compartilham o banco e são executados e implantados juntos. O frontend é um projeto separado que consome a API; essa separação não transforma os módulos do backend em microsserviços.
 
+## Testes da API com Postman
+
+O Postman poderá atuar como cliente HTTP para testar as rotas FastAPI quando elas forem implementadas. Ele envia requisições à API e apresenta as respostas; não acessa diretamente o MySQL neste fluxo e não substitui o MySQL Workbench para executar ou demonstrar SQL.
+
+```text
+Postman → HTTP / JSON → FastAPI → serviços → repositórios → MySQL
+```
+
+Por exemplo, uma futura consulta de pacientes pode usar `GET /pacientes`; uma criação pode usar `POST /agendamentos` com dados em JSON. Os caminhos e campos definitivos serão definidos na implementação. Para testar manualmente, a equipe poderá escrever o JSON no corpo da requisição no Postman, seguindo os campos exigidos pela API. No sistema pronto, o frontend normalmente construirá esses dados a partir das informações preenchidas nas telas.
+
+O Postman é opcional: a documentação interativa do FastAPI também pode apoiar os primeiros testes. Usar somente dados fictícios, proteger tokens e credenciais e verificar alterações em um banco exclusivo de testes. Os testes manuais complementam, mas não substituem, testes automatizados de integração, transações e concorrência.
+
 ## Responsabilidades das camadas
 
 | Parte | Responsabilidade |

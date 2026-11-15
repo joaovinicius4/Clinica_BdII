@@ -56,6 +56,7 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 - [ ] Implementar vínculos entre profissionais e especialidades.
 - [ ] Oferecer consulta, alteração, inativação e exclusão quando permitida.
 - [ ] Validar dados obrigatórios, duplicidade e referências inexistentes.
+- [ ] Testar manualmente as primeiras rotas com a documentação interativa do FastAPI ou com Postman, usando dados fictícios e um banco exclusivo de testes.
 
 **Entrega:** endpoints dos cadastros e consultas necessárias.
 
@@ -81,6 +82,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Permitir horários consecutivos e reutilização de horários cancelados.
 - [ ] Registrar histórico de reagendamentos de forma consistente com a alteração.
 - [ ] Testar limites de horário, cancelamentos e tentativas concorrentes de reserva.
+- [ ] Complementar os testes automatizados com requisições manuais para conferir respostas e erros da API.
 
 **Entrega:** regras de negócio implementadas e testes dos cenários relevantes.
 
@@ -160,7 +162,7 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 ## Próxima ação
 
-Preparar um backup da base local e verificar sua restauração em um schema novo e separado. Depois, preparar o backend e implementar os cadastros. Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
+Preparar o backend e implementar os cadastros. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
 
 ## Acompanhamento da modelagem — 30/10/2026
 
@@ -174,4 +176,8 @@ Migração 001 e seed executados em schema novo bdii_test_20261105_estrutura, em
 
 Usuário criou o schema no Workbench e demonstrou dados da agenda, JOIN, histórico, UPDATE e INSERT/DELETE. Evidências e limites registrados na [conferência local](conferencia-banco-local.md). Criado backend/sql/seeds/conferencia_final.sql no formato dos exercícios salvos para conferir dez tabelas e quatorze CHECKs ativos. Resultados dessa conferência ainda pendentes; não marcar a verificação final local como concluída antes de recebê-los.
 
-Na conferência posterior, a imagem mostrou as contagens de 2 pacientes, 3 agendamentos e 2 históricos e a lista de 14 CHECKs. O usuário confirmou os totais de tabelas e CHECKs ativos e informou a conferência das FKs, sem imagens desses totais ou das regras das FKs. Backup e restauração ainda pendentes.
+Na conferência posterior, a imagem mostrou as contagens de 2 pacientes, 3 agendamentos e 2 históricos e a lista de 14 CHECKs. O usuário confirmou os totais de tabelas e CHECKs ativos e informou a conferência das FKs, sem imagens desses totais ou das regras das FKs.
+
+## Backup e restauração — 15/11/2026
+
+Backup exportado pelo Workbench com mysqldump 9.6 e transação única; uma cópia sem o comando global GTID_PURGED foi importada no schema novo clinica_restauracao_teste. O usuário confirmou 10 tabelas, 2 pacientes, 3 agendamentos, 2 históricos e 14 CHECKs ativos. Detalhes e limites estão na [conferência local](conferencia-banco-local.md).

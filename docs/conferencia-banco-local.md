@@ -27,4 +27,12 @@ Resultados esperados:
 - Quatorze CHECKs, todos com ENFORCED = YES.
 - Dois pacientes, três agendamentos e dois históricos, se os dados demonstrativos não tiverem sido ampliados.
 
-O usuário executou a conferência: a imagem apresentada mostrou as contagens de 2 pacientes, 3 agendamentos e 2 históricos e a lista de 14 CHECKs. O usuário confirmou os totais de 10 tabelas e 14 CHECKs ativos, sem imagem desses totais, e informou ter conferido as 10 FKs com RESTRICT, sem anexar o resultado. A execução automatizada de 05/11/2026 em instância exclusiva de testes continua registrada separadamente no guia e nas etapas. Backup e restauração em schema separado ainda estão pendentes.
+O usuário executou a conferência: a imagem apresentada mostrou as contagens de 2 pacientes, 3 agendamentos e 2 históricos e a lista de 14 CHECKs. O usuário confirmou os totais de 10 tabelas e 14 CHECKs ativos, sem imagem desses totais, e informou ter conferido as 10 FKs com RESTRICT, sem anexar o resultado. A execução automatizada de 05/11/2026 em instância exclusiva de testes continua registrada separadamente no guia e nas etapas.
+
+## Backup e restauração local — 15/11/2026
+
+No MySQL 9.6.0 local, porta 3306, o usuário exportou `clinica_agendamento` pelo Workbench em arquivo único, com estrutura e dados e `--single-transaction`, usando mysqldump 9.6.0. A exportação terminou com aviso de GTIDs. O backup original foi preservado em `backups/`, pasta ignorada pelo Git.
+
+Para a restauração, foi criada uma cópia e removido dela o comando `SET @@GLOBAL.GTID_PURGED`. A cópia foi examinada: não selecionava outro schema, mas continha comandos `DROP TABLE`; portanto, o destino foi conferido antes da importação. O usuário criou o schema vazio `clinica_restauracao_teste` e importou a cópia nele. O registro da importação mostrou esse destino e término sem erro aparente.
+
+O usuário confirmou 10 tabelas, 2 pacientes, 3 agendamentos, 2 históricos e 14 CHECKs ativos na base restaurada; os resultados dessas consultas não foram anexados. Não foi feita comparação completa dos dados, índices e chaves estrangeiras das duas bases. A restauração usa a cópia ajustada, não o arquivo original sem modificações.
