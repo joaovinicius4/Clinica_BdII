@@ -15,4 +15,5 @@ JOIN profissionais m
    AND m.uf_crm = a.uf_crm
 JOIN especialidades e
     ON e.codigo_especialidade = a.codigo_especialidade
+WHERE a.situacao <> 'cancelado'
 ORDER BY a.inicio_consulta;
