@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from app.schemas.pacientes import PacienteCriacao, PacienteDados
-from app.services.pacientes import PacienteDuplicadoError, alterar_dados, cadastrar_paciente, consultar_pacientes, consultar_paciente, inativar, reativar
+from app.services.pacientes import PacienteDuplicadoError, alterar_dados, cadastrar_paciente, consultar_pacientes, consultar_paciente, inativar, reativar, excluir, PacienteComVinculosError
 
 router = APIRouter(prefix="/pacientes", tags=["Pacientes"])
 
@@ -60,3 +60,19 @@ def reativar_cadastro(cpf: str):
             detail="Paciente não encontrado.",
         )
     return paciente
+
+@router.delete("/{cpf}", status_code=status.HTTP_204_NO_CONTENT)
+def remover(cpf: str):
+    try:
+        removido = excluir(cpf)
+    except PacienteComVinculosError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Paciente possui vínculos e não pode ser excluído. Inative o cadastro.",
+        )
+
+    if not removido:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Paciente não encontrado.",
+        )

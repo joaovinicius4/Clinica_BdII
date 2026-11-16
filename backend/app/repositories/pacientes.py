@@ -89,3 +89,14 @@ def reativar_paciente(conexao, cpf):
         )
     finally:
         cursor.close()
+
+def excluir_paciente(conexao, cpf):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "DELETE FROM pacientes WHERE cpf_paciente = %s",
+            (cpf,),
+        )
+        return cursor.rowcount
+    finally:
+        cursor.close()

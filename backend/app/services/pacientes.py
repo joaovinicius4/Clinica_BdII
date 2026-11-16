@@ -1,6 +1,6 @@
 from mysql.connector import IntegrityError, errorcode
 from app.database.conexao import criar_conexao
-from app.repositories.pacientes import alterar_paciente, buscar_paciente, inserir_paciente, listar_pacientes, inativar_paciente, reativar_paciente
+from app.repositories.pacientes import alterar_paciente, buscar_paciente, inserir_paciente, listar_pacientes, inativar_paciente, reativar_paciente, excluir_paciente
 class PacienteDuplicadoError(Exception):
     pass
 
@@ -81,6 +81,31 @@ def reativar(cpf):
 
         conexao.commit()
         return paciente
+    except Exception:
+        conexao.rollback()
+        raise
+    finally:
+        conexao.close()
+
+class PacienteComVinculosError(Exception):
+    pass
+
+
+def excluir(cpf):
+    conexao = criar_conexao()
+    try:
+        quantidade = excluir_paciente(conexao, cpf)
+        if quantidade == 0:
+            conexao.rollback()
+            return False
+
+        conexao.commit()
+        return True
+    except IntegrityError as erro:
+        conexao.rollback()
+        if erro.errno == errorcode.ER_ROW_IS_REFERENCED_2:
+            raise PacienteComVinculosError() from erro
+        raise
     except Exception:
         conexao.rollback()
         raise
