@@ -1,6 +1,6 @@
 from mysql.connector import IntegrityError, errorcode
 from app.database.conexao import criar_conexao
-from app.repositories.pacientes import alterar_paciente, buscar_paciente, inserir_paciente, listar_pacientes
+from app.repositories.pacientes import alterar_paciente, buscar_paciente, inserir_paciente, listar_pacientes, inativar_paciente, reativar_paciente
 class PacienteDuplicadoError(Exception):
     pass
 
@@ -46,6 +46,41 @@ def alterar_dados(cpf, paciente):
 
         conexao.commit()
         return resultado
+    except Exception:
+        conexao.rollback()
+        raise
+    finally:
+        conexao.close()
+
+def inativar(cpf):
+    conexao = criar_conexao()
+    try:
+        inativar_paciente(conexao, cpf)
+        paciente = buscar_paciente(conexao, cpf)
+
+        if paciente is None:
+            conexao.rollback()
+            return None
+
+        conexao.commit()
+        return paciente
+    except Exception:
+        conexao.rollback()
+        raise
+    finally:
+        conexao.close()
+
+def reativar(cpf):
+    conexao = criar_conexao()
+    try:
+        reativar_paciente(conexao, cpf)
+        paciente = buscar_paciente(conexao, cpf)
+        if paciente is None:
+            conexao.rollback()
+            return None
+
+        conexao.commit()
+        return paciente
     except Exception:
         conexao.rollback()
         raise

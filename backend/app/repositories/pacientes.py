@@ -69,3 +69,23 @@ def alterar_paciente(conexao, cpf, paciente):
         )
     finally:
         cursor.close()
+
+def inativar_paciente(conexao, cpf):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "UPDATE pacientes SET ativo = 0 WHERE cpf_paciente = %s",
+            (cpf,),
+        )
+    finally:
+        cursor.close()
+
+def reativar_paciente(conexao, cpf):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "UPDATE pacientes SET ativo = 1 WHERE cpf_paciente = %s",
+            (cpf,),
+        )
+    finally:
+        cursor.close()
