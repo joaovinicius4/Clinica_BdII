@@ -1,0 +1,33 @@
+from fastapi import APIRouter, HTTPException, status
+
+from app.schemas.pacientes import PacienteCriacao
+from app.services.pacientes import (PacienteDuplicadoError,cadastrar_paciente,consultar_pacientes,consultar_paciente)
+
+router = APIRouter(prefix="/pacientes", tags=["Pacientes"])
+
+@router.get("")
+def listar():
+    return consultar_pacientes()
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def criar(paciente: PacienteCriacao):
+    try:
+        cadastrar_paciente(paciente)
+    except PacienteDuplicadoError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Já existe um paciente com este CPF.",
+        )
+    return paciente
+
+@router.get("/{cpf}")
+def obter(cpf: str):
+    paciente = consultar_paciente(cpf)
+
+    if paciente is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Paciente não encontrado.",
+        )
+
+    return paciente
