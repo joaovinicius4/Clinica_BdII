@@ -1,11 +1,8 @@
 from datetime import date
 import re
-
 from pydantic import BaseModel, Field, field_validator
 
-
-class PacienteCriacao(BaseModel):
-    cpf_paciente: str
+class PacienteDados(BaseModel):
     nome_paciente: str = Field(min_length=1, max_length=100)
     data_nascimento: date
     telefone: str = Field(min_length=1, max_length=14)
@@ -16,6 +13,8 @@ class PacienteCriacao(BaseModel):
     def remover_espacos(cls, valor):
         return valor.strip() if isinstance(valor, str) else valor
 
+class PacienteCriacao(PacienteDados):
+    cpf_paciente: str
     @field_validator("cpf_paciente")
     @classmethod
     def validar_cpf(cls, valor: str) -> str:

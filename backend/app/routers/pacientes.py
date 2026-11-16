@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
-
 from app.schemas.pacientes import PacienteCriacao
-from app.services.pacientes import (PacienteDuplicadoError,cadastrar_paciente,consultar_pacientes,consultar_paciente)
+from app.schemas.pacientes import PacienteCriacao, PacienteDados
+from app.services.pacientes import PacienteDuplicadoError, alterar_dados, cadastrar_paciente, consultar_pacientes, consultar_paciente
 
 router = APIRouter(prefix="/pacientes", tags=["Pacientes"])
 
@@ -29,5 +29,15 @@ def obter(cpf: str):
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Paciente não encontrado.",
         )
-
     return paciente
+
+@router.put("/{cpf}")
+def atualizar(cpf: str, paciente: PacienteDados):
+    resultado = alterar_dados(cpf, paciente)
+
+    if resultado is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Paciente não encontrado.",
+        )
+    return resultado

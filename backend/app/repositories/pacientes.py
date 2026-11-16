@@ -46,3 +46,26 @@ def buscar_paciente(conexao, cpf):
         return cursor.fetchone()
     finally:
         cursor.close()
+
+def alterar_paciente(conexao, cpf, paciente):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            UPDATE pacientes
+            SET nome_paciente = %s,
+                data_nascimento = %s,
+                telefone = %s,
+                email = %s
+            WHERE cpf_paciente = %s
+            """,
+            (
+                paciente.nome_paciente,
+                paciente.data_nascimento,
+                paciente.telefone,
+                paciente.email,
+                cpf,
+            ),
+        )
+    finally:
+        cursor.close()
