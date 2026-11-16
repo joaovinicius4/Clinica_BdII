@@ -29,7 +29,7 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 3. Preparar o projeto e o ambiente
 
-- [ ] Confirmar acesso ao MySQL local na porta informada, 3306.
+- [x] Confirmar acesso ao MySQL local na porta informada, 3306.
 - [ ] Criar estrutura de backend, frontend e testes conforme a [arquitetura aprovada](arquitetura.md).
 - [ ] Configurar ambiente Python, dependências e variáveis de ambiente.
 - [ ] Configurar conexão com MySQL sem versionar credenciais.
@@ -56,6 +56,10 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 - [ ] Implementar vínculos entre profissionais e especialidades.
 - [ ] Oferecer consulta, alteração, inativação e exclusão quando permitida.
 - [ ] Validar dados obrigatórios, duplicidade e referências inexistentes.
+- [ ] Validar CPF de paciente na API pelo cálculo dos dígitos verificadores, incluindo formatos inválidos e sequências repetidas, e testar casos válidos e inválidos sem serviço externo.
+- [ ] Revisar os CPFs fictícios existentes para compatibilidade com a validação antes de usá-los nos testes da API, preservando a integridade dos vínculos e as migrações já aplicadas.
+- [ ] Validar as siglas de UF na API, incluindo a UF do CRM, e testar valores válidos e inválidos.
+- [ ] Se municípios forem incluídos nos cadastros, definir fonte e identificadores padronizados, validar sua relação com a UF e testar as opções.
 - [ ] Testar manualmente as primeiras rotas com a documentação interativa do FastAPI ou com Postman, usando dados fictícios e um banco exclusivo de testes.
 
 **Entrega:** endpoints dos cadastros e consultas necessárias.
@@ -95,6 +99,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 - [ ] Construir telas de cadastros, agenda e detalhes da consulta.
 - [ ] Integrar frontend e API.
 - [ ] Mostrar validações, estados vazios e erros de forma compreensível.
+- [ ] Oferecer seleção de UF por nome e sigla e, quando houver município, opções correspondentes à UF, sem aceitar valor final livre.
 
 **Entrega:** aplicação utilizável pelo navegador.
 
@@ -162,7 +167,11 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 ## Próxima ação
 
-Preparar o backend e implementar os cadastros. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
+Conferir a instalação do backend em um ambiente novo seguindo o README e, em seguida, implementar os cadastros. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
+
+## Preparação inicial do backend — 16/11/2026
+
+O usuário iniciou a API e conferiu a rota inicial no navegador e no Postman. Uma consulta de leitura, executada por um programa separado que usa a função de conexão, confirmou acesso ao schema clinica_restauracao_teste no MySQL 9.6.0, porta 3306. O usuário também verificou que os blocos de fechamento são executados após uma consulta inválida. A rota inicial ainda não acessa o banco; não foram verificados fluxos de cadastro nem instalação completa em um ambiente novo.
 
 ## Acompanhamento da modelagem — 30/10/2026
 

@@ -32,6 +32,8 @@ PK: `cpf_paciente`.
 
 PK: `crm`, `uf_crm`.
 
+A aplicação deverá validar `uf_crm` como sigla de UF brasileira; a interface deverá oferecer uma lista com nome e sigla. Essa validação ainda será implementada.
+
 - CHECK `ativo`: `ativo IN (0, 1)`.
 - CHECK `duracao`: `duracao_consulta > 0`.
 
@@ -168,7 +170,7 @@ PK: `codigo_historico`.
 - Paciente, consultório, operador e associação profissional/especialidade: 1:N com agendamentos.
 - Agendamento: 1:N com histórico; profissional: 1:N com disponibilidade e bloqueios.
 - SMALLINT UNSIGNED dos códigos suporta até 65.535 valores; monitorar crescimento e ampliar com nova migração se necessário. TINYINT UNSIGNED suporta até 255; duração máxima representável é 255 minutos.
-- CPF e telefone são armazenados sem pontuação. Formato e dígitos verificadores serão validados na aplicação; as chaves não validam documentos.
+- CPF e telefone são armazenados sem pontuação. A aplicação validará o formato, os dígitos verificadores do CPF e rejeitará sequências de onze dígitos iguais, sem consulta externa; a validação não confirma existência ou titularidade. Os CPFs fictícios atuais do seed precisam ser revisados antes dos testes da API. As chaves não validam documentos.
 - Login segue a collation sem distinção de maiúsculas/acentos. Senha é exclusivamente hash; o seed contém um marcador que não permite autenticação.
 - Consultas atravessando a meia-noite exigirão disponibilidade apropriada por dia no serviço. Faixas semanais do banco representam um único dia; 24:00 só pode ser limite final.
 - O diagrama é a referência visual das relações. CHECKs e índices adicionais são mantidos na migração; reexportar o Workbench não substitui a migração.
