@@ -8,7 +8,7 @@ Sistema de agendamento para uma clínica médica, desenvolvido do zero para o Se
 
 ## Situação atual
 
-Estrutura SQL e dados fictícios preparados e verificados em instância exclusiva MySQL 9.6 em 05/11/2026. A API inicial responde a uma rota e uma consulta separada confirmou a conexão MySQL local; cadastros, agenda e frontend ainda não foram implementados. Regras de conflito e concorrência serão implementadas no serviço; não estão garantidas apenas pelo schema.
+Estrutura SQL e dados fictícios foram verificados em instância exclusiva MySQL 9.6 em 05/11/2026. A API de pacientes possui criação, consultas, alteração, inativação, reativação e exclusão; o usuário informou ter concluído a verificação do cadastro. Os demais cadastros, a agenda e o frontend ainda estão pendentes. Regras de conflito e concorrência serão implementadas no serviço; não estão garantidas apenas pelo schema.
 
 Os documentos devem ser atualizados conforme as etapas forem concluídas ou houver decisões novas.
 

@@ -173,7 +173,7 @@ Conferir a instalação do backend em um ambiente novo seguindo o README e, em s
 
 O usuário iniciou a API e conferiu a rota inicial no navegador e no Postman. Uma consulta de leitura, executada por um programa separado que usa a função de conexão, confirmou acesso ao schema clinica_restauracao_teste no MySQL 9.6.0, porta 3306. O usuário também verificou que os blocos de fechamento são executados após uma consulta inválida. A rota inicial ainda não acessa o banco; não foram verificados fluxos de cadastro nem instalação completa em um ambiente novo.
 
-A organização do backend foi alterada para pastas por camada, com arquivos por funcionalidade. O usuário verificou a criação e a listagem de pacientes pela API e confirmou o registro criado no banco clinica_restauracao_teste. A busca individual e o tratamento de paciente inexistente foram verificados com simulação; a verificação completa dessa rota no banco permanece pendente. Alteração, inativação, exclusão e testes completos do cadastro ainda estão pendentes.
+A organização do backend foi alterada para pastas por camada, com arquivos por funcionalidade. O usuário verificou criação, listagem, alteração, inativação e reativação de pacientes pela API no banco clinica_restauracao_teste. Também informou que a exclusão de paciente com agendamentos foi impedida e que a exclusão de paciente sem vínculos funcionou, e declarou concluída a verificação do cadastro de pacientes. Os CPFs fictícios do seed foram atualizados e a troca na base local foi confirmada pelo usuário; a execução do seed atualizado em uma base nova permanece pendente.
 
 ## Acompanhamento da modelagem — 30/10/2026
 
