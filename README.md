@@ -54,7 +54,8 @@ python -m backend.testar_conexao
 Confira se o nome do banco e a porta exibidos correspondem ao destino esperado. Para iniciar a API:
 
 ```cmd
-uvicorn backend.app.main:app --reload
+cd backend
+uvicorn app.main:app --reload
 ```
 
 Abra `http://127.0.0.1:8000/` no navegador ou envie uma requisição GET pelo Postman. A rota inicial retorna uma mensagem e ainda não consulta o banco. Para parar a API, pressione Ctrl+C no terminal.
