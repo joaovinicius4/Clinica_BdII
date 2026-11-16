@@ -50,7 +50,7 @@ tests += [
  ('especialidade sem vínculo', 'UPDATE agendamentos SET codigo_especialidade=2 WHERE codigo_agendamento=1', 1452),
  ('sala inexistente', 'UPDATE agendamentos SET numero_consultorio=99 WHERE codigo_agendamento=1', 1452),
  ('operador inexistente', "UPDATE historico_reagendamentos SET login_operador='inexistente' WHERE codigo_historico=1", 1452),
- ('exclusão com vínculo', "DELETE FROM pacientes WHERE cpf_paciente='00000000001'", 1451),
+ ('exclusão com vínculo', "DELETE FROM pacientes WHERE cpf_paciente='12345678909'", 1451),
  ('PK duplicada', "INSERT INTO consultorios VALUES (1, 'Duplicado', 1)", 1062),
  ('nome único', "INSERT INTO especialidades VALUES (3, 'Clínica geral demonstrativa', 1)", 1062),
 ]

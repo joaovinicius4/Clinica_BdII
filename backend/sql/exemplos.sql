@@ -27,5 +27,5 @@ SELECT codigo_agendamento FROM agendamentos
 WHERE situacao <> 'cancelado'
   AND inicio_consulta < '2026-11-09 08:30:00'
   AND fim_consulta > '2026-11-09 08:00:00'
-  AND (cpf_paciente = '00000000001'
+  AND (cpf_paciente = '12345678909'
        OR (crm = 'DEMO001' AND uf_crm = 'SP') OR numero_consultorio = 1);
