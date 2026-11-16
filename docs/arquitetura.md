@@ -65,14 +65,10 @@ backend/
 │   ├── main.py
 │   ├── core/                 # Configuração e segurança
 │   ├── database/             # Conexões e suporte a transações
-│   └── modules/
-│       ├── pacientes/
-│       ├── profissionais/
-│       ├── especialidades/
-│       ├── consultorios/
-│       ├── agenda/           # Disponibilidade, bloqueios e agendamentos
-│       ├── usuarios/
-│       └── relatorios/
+│   ├── routers/              # Rotas por funcionalidade
+│   ├── schemas/              # Dados de entrada e saída
+│   ├── services/             # Regras e transações
+│   └── repositories/         # Acesso ao banco por funcionalidade
 ├── sql/
 │   ├── migrations/
 │   └── seeds/
@@ -82,7 +78,7 @@ frontend/
     └── features/             # Telas e componentes por funcionalidade
 ```
 
-Cada módulo do backend pode conter `router.py`, `schemas.py`, `service.py` e `repository.py`. Criar esses arquivos conforme a necessidade, sem arquivos vazios ou abstrações sem uso. A organização do código acompanha funcionalidades; não exige um módulo para cada tabela.
+O backend é organizado por camada; dentro de cada pasta, os arquivos acompanham funcionalidades, como `pacientes.py` e `agenda.py`. Criar arquivos conforme a necessidade, sem arquivos vazios ou abstrações sem uso. Não é necessário criar um arquivo para cada tabela.
 
 ## Transações e concorrência
 
@@ -95,7 +91,7 @@ Uma transação, por si só, não impede duas reservas simultâneas do mesmo hor
 ## Por que essa arquitetura
 
 - Uma única aplicação de backend simplifica instalação, execução, testes e apresentação.
-- Módulos mantêm as funcionalidades organizadas conforme o sistema cresce.
+- Arquivos por funcionalidade dentro de cada camada mantêm o código organizado conforme o sistema cresce.
 - Camadas separam regras de negócio, HTTP e acesso ao banco.
 - Um banco compartilhado facilita operações atômicas entre agendamentos e histórico.
 - SQL explícito facilita relacionar a implementação às consultas exigidas no seminário.
