@@ -1,6 +1,6 @@
 # Sistema de agendamento de clínica
 
-Projeto para o seminário de Banco de Dados. Neste momento, a estrutura do banco e os dados fictícios estão disponíveis; o backend e o frontend ainda não foram implementados. Portanto, a parte que já pode ser executada é o banco de dados no MySQL Workbench.
+Projeto para o seminário de Banco de Dados. A estrutura do banco e os dados fictícios estão disponíveis. O backend possui uma rota inicial e um teste de conexão MySQL; os cadastros, a agenda e o frontend ainda serão implementados.
 
 ## Preparar o banco
 
@@ -30,3 +30,31 @@ Projeto para o seminário de Banco de Dados. Neste momento, a estrutura do banco
 Os demais arquivos em `backend/sql/seeds/` são exercícios e consultas de conferência: não devem ser executados automaticamente como parte da população. Algumas consultas usam explicitamente o nome `clinica_agendamento`; confira e adapte o destino antes de executá-las. O arquivo [exemplos.sql](backend/sql/exemplos.sql) também reúne consultas e exemplos de operações para estudo.
 
 Para detalhes das restrições, criação e testes, consulte o [guia do banco](docs/banco-de-dados.md). Os demais documentos estão no [índice da documentação](docs/README.md).
+
+## Executar o backend
+
+**Pré-requisitos:** Python (o ambiente local foi usado com Python 3.14), MySQL em execução e um banco do projeto já preparado conforme a seção anterior.
+
+No Prompt de Comando, na pasta do projeto, crie e ative um ambiente virtual e instale as dependências:
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r backend\requirements.txt
+```
+
+Crie um arquivo `.env` na raiz usando [.env.example](.env.example) como referência. Preencha as variáveis `BDII_DB_*` com o endereço, a porta, o usuário, a senha e o nome do banco local. O `.env` contém credenciais e é ignorado pelo Git; não o compartilhe. Variáveis já definidas no terminal têm prioridade sobre os valores do arquivo.
+
+Para testar a conexão com uma consulta de leitura:
+
+```cmd
+python -m backend.testar_conexao
+```
+
+Confira se o nome do banco e a porta exibidos correspondem ao destino esperado. Para iniciar a API:
+
+```cmd
+uvicorn backend.app.main:app --reload
+```
+
+Abra `http://127.0.0.1:8000/` no navegador ou envie uma requisição GET pelo Postman. A rota inicial retorna uma mensagem e ainda não consulta o banco. Para parar a API, pressione Ctrl+C no terminal.

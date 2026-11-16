@@ -40,6 +40,9 @@ O projeto será desenvolvido do zero. O projeto antigo de agendamento não será
 8. Reagendamento é uma alteração de horário, não uma situação da consulta.
 9. O histórico de reagendamentos preserva início e fim anteriores e novos, momento da alteração e operador responsável.
 10. Cadastros com histórico são inativados. A exclusão definitiva fica restrita a registros sem vínculos.
+11. No cadastro de pacientes, a API deve validar o CPF por cálculo dos dígitos verificadores, rejeitando sequências de onze dígitos iguais. O CPF é armazenado com onze dígitos, sem pontuação; não é necessário consultar uma API externa. A validação matemática não confirma a existência ou a titularidade do documento.
+12. Quando um cadastro ou filtro solicitar estado, a interface deve oferecer uma lista de UFs válidas, exibindo o nome completo e a sigla (por exemplo, São Paulo — SP). A API deve aceitar apenas siglas válidas e o valor armazenado deve ser padronizado. Isso inclui a UF do CRM do profissional.
+13. Quando houver campo de município, a interface deve oferecer opções padronizadas correspondentes à UF escolhida, em vez de aceitar nome livre. A API deve validar a relação entre município e UF. Definir uma fonte confiável e identificadores estáveis antes de implementar; a pesquisa por texto pode ajudar a encontrar uma opção, mas o valor final deve ser selecionado da lista.
 
 ## Estrutura inicial do banco
 
@@ -76,6 +79,7 @@ As fórmulas das taxas e o significado de cada contagem serão definidos antes d
 ## Pontos a detalhar
 
 - Campos, obrigatoriedade e unicidade dos cadastros.
+- Necessidade de campos de endereço e município nos cadastros; o modelo atual não contém município. Se forem incluídos, definir fonte de dados e estrutura antes de criar nova migração.
 - Transições permitidas entre situações de consulta e regras para datas passadas.
 - Efeito da alteração da disponibilidade ou criação de bloqueios sobre consultas já marcadas.
 - Caso futuramente se permita trocar profissional, especialidade ou sala no reagendamento, ampliar o histórico antes de implementar essa mudança.
