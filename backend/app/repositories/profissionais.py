@@ -31,3 +31,39 @@ def inserir_profissionais(conexao, profissional):
     finally:
         cursor.close()
 
+def buscar_profissional(conexao, crm, uf_crm):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            "SELECT * FROM profissionais WHERE crm = %s AND uf_crm = %s",
+            (crm, uf_crm),
+        )
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
+def alterar_profissional(conexao, crm, uf_crm, profissional):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            UPDATE profissionais
+            SET nome_prof = %s,
+                telefone = %s,
+                email = %s,
+                duracao_consulta = %s
+            WHERE crm = %s AND uf_crm = %s
+            """,
+            (
+                profissional.nome_prof,
+                profissional.telefone,
+                profissional.email,
+                profissional.duracao_consulta,
+                crm,
+                uf_crm,
+            ),
+        )
+    finally:
+        cursor.close()
+
