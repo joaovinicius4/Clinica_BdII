@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from app.services.profissionais import consultar_profissionais, consultar_profissional, cadastrar_profissionais, alterar_dados, ProfissionalDuplicadoError
+from app.services.profissionais import consultar_profissionais, consultar_profissional, cadastrar_profissionais, alterar_dados, inativar, reativar, excluir, ProfissionalDuplicadoError, ProfissionalComVinculosError
 from app.schemas.profissionais import ProfissionalCriacao, ProfissionalDados, validar_uf
 
 router = APIRouter(prefix="/profissionais", tags=["Profissionais"])
@@ -49,3 +49,40 @@ def atualizar(crm: str, uf_crm: str, profissionais: ProfissionalDados):
         )
     return resultado
 
+
+@router.patch("/{crm}/{uf_crm}/inativar")
+def inativar_cadastro(crm: str, uf_crm: str):
+    profissional = inativar(crm, normalizar_uf(uf_crm))
+    if profissional is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profissional não encontrado.",
+        )
+    return profissional
+
+@router.patch("/{crm}/{uf_crm}/reativar")
+def reativar_cadastro(crm: str, uf_crm: str):
+    profissional = reativar(crm, normalizar_uf(uf_crm))
+    if profissional is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profissional não encontrado.",
+        )
+    return profissional
+
+@router.delete("/{crm}/{uf_crm}", status_code=status.HTTP_204_NO_CONTENT)
+def remover(crm: str, uf_crm: str):
+    uf_crm = normalizar_uf(uf_crm)
+    try:
+        removido = excluir(crm, uf_crm)
+    except ProfissionalComVinculosError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Profissional possui vínculos e não pode ser excluído. Inative o cadastro.",
+        ) from erro
+
+    if not removido:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profissional não encontrado.",
+        )
