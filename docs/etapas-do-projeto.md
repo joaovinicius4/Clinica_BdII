@@ -169,6 +169,20 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 Conferir a instalação do backend em um ambiente novo seguindo o README e, em seguida, implementar os cadastros. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
 
+### Continuação do cadastro de profissionais
+
+A listagem foi implementada e o usuário confirmou o retorno de profissionais fictícios pela API. Para continuar o cadastro, seguir estes sete passos:
+
+1. Consultar um profissional por CRM e UF, com resposta 404 quando não existir.
+2. Cadastrar profissional usando o schema existente e tratar duplicidade de CRM e UF com resposta 409.
+3. Alterar os dados do profissional, mantendo CRM e UF como identificadores.
+4. Inativar e reativar o cadastro.
+5. Excluir quando permitido; informar conflito e orientar a inativação quando houver vínculos que impeçam a exclusão.
+6. Testar fluxos e erros, incluindo UF inválida, duração fora do limite, duplicidade e profissional inexistente. Antes de alterar dados, confirmar servidor e banco exclusivo de testes.
+7. Implementar os vínculos com especialidades, preservando associações usadas por agendamentos.
+
+O usuário pretende escrever o código, com acompanhamento e revisão. Disponibilidade e bloqueios serão tratados na etapa de agenda.
+
 ## Preparação inicial do backend — 16/11/2026
 
 O usuário iniciou a API e conferiu a rota inicial no navegador e no Postman. Uma consulta de leitura, executada por um programa separado que usa a função de conexão, confirmou acesso ao schema clinica_restauracao_teste no MySQL 9.6.0, porta 3306. O usuário também verificou que os blocos de fechamento são executados após uma consulta inválida. A rota inicial ainda não acessa o banco; não foram verificados fluxos de cadastro nem instalação completa em um ambiente novo.
