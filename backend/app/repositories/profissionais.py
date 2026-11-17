@@ -67,3 +67,37 @@ def alterar_profissional(conexao, crm, uf_crm, profissional):
     finally:
         cursor.close()
 
+
+def inativar_profissional(conexao, crm, uf_crm):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "UPDATE profissionais SET ativo = 0 WHERE crm = %s AND uf_crm = %s",
+            (crm, uf_crm),
+        )
+    finally:
+        cursor.close()
+
+
+def reativar_profissional(conexao, crm, uf_crm):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "UPDATE profissionais SET ativo = 1 WHERE crm = %s AND uf_crm = %s",
+            (crm, uf_crm),
+        )
+    finally:
+        cursor.close()
+
+
+def excluir_profissional(conexao, crm, uf_crm):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "DELETE FROM profissionais WHERE crm = %s AND uf_crm = %s",
+            (crm, uf_crm),
+        )
+        return cursor.rowcount
+    finally:
+        cursor.close()
+
