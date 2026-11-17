@@ -1,5 +1,9 @@
-from app.repositories.profissionais import listar_profissionais
+from app.repositories.profissionais import listar_profissionais, inserir_profissionais
 from app.database.conexao import criar_conexao
+from mysql.connector import IntegrityError, errorcode
+
+class ProfissionalDuplicadoError(Exception):
+    pass
 
 def consultar_profissionais():
     conexao = criar_conexao()
@@ -7,5 +11,22 @@ def consultar_profissionais():
         return listar_profissionais(conexao)
     finally:
         conexao.close()
+
+def cadastrar_profissionais(profissional):
+    conexao = criar_conexao()
+    try:
+        inserir_profissionais(conexao, profissional)
+        conexao.commit()
+    except IntegrityError as erro:
+        conexao.rollback()
+        if erro.errno == errorcode.ER_DUP_ENTRY:
+            raise ProfissionalDuplicadoError() from erro
+        raise
+    except Exception:
+        conexao.rollback()
+        raise
+    finally:
+        conexao.close()  
+
 
 
