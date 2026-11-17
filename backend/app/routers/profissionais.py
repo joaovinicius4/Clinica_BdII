@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from app.services.profissionais import consultar_profissionais, cadastrar_profissionais, alterar_dados, ProfissionalDuplicadoError
+from app.services.profissionais import consultar_profissionais, consultar_profissional, cadastrar_profissionais, alterar_dados, ProfissionalDuplicadoError
 from app.schemas.profissionais import ProfissionalCriacao, ProfissionalDados, validar_uf
 
 router = APIRouter(prefix="/profissionais", tags=["Profissionais"])
@@ -19,16 +19,28 @@ def criar(profissional: ProfissionalCriacao):
         )
     return profissional
 
-@router.put("/{crm}/{uf_crm}")
-def atualizar(crm: str, uf_crm: str, profissionais: ProfissionalDados):
+def normalizar_uf(uf_crm: str) -> str:
     try:
-        uf_crm = validar_uf(uf_crm)
+        return validar_uf(uf_crm)
     except ValueError as erro:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(erro),
         ) from erro
 
+@router.get("/{crm}/{uf_crm}")
+def obter(crm: str, uf_crm: str):
+    profissional = consultar_profissional(crm, normalizar_uf(uf_crm))
+    if profissional is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Profissional não encontrado.",
+        )
+    return profissional
+
+@router.put("/{crm}/{uf_crm}")
+def atualizar(crm: str, uf_crm: str, profissionais: ProfissionalDados):
+    uf_crm = normalizar_uf(uf_crm)
     resultado = alterar_dados(crm, uf_crm, profissionais)
     if resultado is None:
         raise HTTPException(

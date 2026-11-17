@@ -14,6 +14,13 @@ def consultar_profissionais():
     finally:
         conexao.close()
 
+def consultar_profissional(crm, uf_crm):
+    conexao = criar_conexao()
+    try:
+        return buscar_profissional(conexao, crm, uf_crm)
+    finally:
+        conexao.close()
+
 def cadastrar_profissionais(profissional):
     conexao = criar_conexao()
     try:
