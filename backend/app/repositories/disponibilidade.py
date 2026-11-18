@@ -1,0 +1,95 @@
+def listar_disponibilidades(conexao, crm, uf_crm):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            """
+            SELECT
+                crm,
+                uf_crm,
+                dia_semana,
+                TIME_FORMAT(hora_inicio, '%H:%i:%S') AS hora_inicio,
+                TIME_FORMAT(hora_fim, '%H:%i:%S') AS hora_fim
+            FROM disponibilidade
+            WHERE crm = %s AND uf_crm = %s
+            ORDER BY dia_semana, hora_inicio
+            """,
+            (crm, uf_crm)
+        )
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+
+def inserir_disponibilidade(conexao, crm, uf_crm, disponibilidade):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO disponibilidade
+                (crm, uf_crm, dia_semana, hora_inicio, hora_fim)
+            VALUES (%s, %s, %s, %s, %s)
+            """,
+            (crm, uf_crm, disponibilidade.dia_semana, disponibilidade.hora_inicio, disponibilidade.hora_fim)
+        )    
+    finally:
+        cursor.close()
+
+def buscar_disponibilidade(conexao, crm, uf_crm, dia_semana, hora_inicio):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            """
+            SELECT crm, uf_crm, dia_semana,
+                TIME_FORMAT(hora_inicio, '%H:%i:%S') AS hora_inicio,
+                TIME_FORMAT(hora_fim, '%H:%i:%S') AS hora_fim
+            FROM disponibilidade
+            WHERE crm = %s AND uf_crm = %s
+              AND dia_semana = %s AND hora_inicio = %s
+            """,
+            (crm, uf_crm, dia_semana, hora_inicio),
+        )
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
+def alterar_disponibilidade(
+    conexao, crm, uf_crm, dia_semana, hora_inicio, disponibilidade
+):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            UPDATE disponibilidade
+            SET dia_semana = %s, hora_inicio = %s, hora_fim = %s
+            WHERE crm = %s AND uf_crm = %s
+              AND dia_semana = %s AND hora_inicio = %s
+            """,
+            (
+                disponibilidade.dia_semana,
+                disponibilidade.hora_inicio,
+                disponibilidade.hora_fim,
+                crm, uf_crm, dia_semana, hora_inicio,
+            ),
+        )
+    finally:
+        cursor.close()
+
+
+def excluir_disponibilidade(
+    conexao, crm, uf_crm, dia_semana, hora_inicio
+):
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            """
+            DELETE FROM disponibilidade
+            WHERE crm = %s
+              AND uf_crm = %s
+              AND dia_semana = %s
+              AND hora_inicio = %s
+            """,
+            (crm, uf_crm, dia_semana, hora_inicio),
+        )
+        return cursor.rowcount
+    finally:
+        cursor.close()
