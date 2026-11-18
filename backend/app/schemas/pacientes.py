@@ -1,6 +1,7 @@
 from datetime import date
 import re
 from pydantic import BaseModel, Field, field_validator
+from app.schemas.validacoes import normalizar_telefone
 
 class PacienteDados(BaseModel):
     nome_paciente: str = Field(min_length=1, max_length=100)
@@ -8,10 +9,15 @@ class PacienteDados(BaseModel):
     telefone: str = Field(min_length=1, max_length=14)
     email: str | None = Field(default=None, min_length=1, max_length=100)
 
-    @field_validator("nome_paciente", "telefone", "email", mode="before")
+    @field_validator("nome_paciente", "email", mode="before")
     @classmethod
     def remover_espacos(cls, valor):
         return valor.strip() if isinstance(valor, str) else valor
+
+    @field_validator("telefone", mode="before")
+    @classmethod
+    def validar_telefone(cls, valor):
+        return normalizar_telefone(valor)
 
 class PacienteCriacao(PacienteDados):
     cpf_paciente: str

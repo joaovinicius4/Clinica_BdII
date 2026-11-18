@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
+from app.schemas.validacoes import normalizar_telefone
 
 
 UFS_VALIDAS = frozenset({
@@ -21,10 +22,15 @@ class ProfissionalDados(BaseModel):
     email: str | None = Field(default=None, min_length=1, max_length=100)
     duracao_consulta: int = Field(ge=1, le=255, strict=True)
 
-    @field_validator("nome_prof", "telefone", "email", mode="before")
+    @field_validator("nome_prof", "email", mode="before")
     @classmethod
     def remover_espacos(cls, valor):
         return valor.strip() if isinstance(valor, str) else valor
+
+    @field_validator("telefone", mode="before")
+    @classmethod
+    def validar_telefone(cls, valor):
+        return normalizar_telefone(valor)
 
 
 class ProfissionalCriacao(ProfissionalDados):
