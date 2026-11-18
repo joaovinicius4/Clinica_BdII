@@ -3,10 +3,12 @@ def listar_especialidades_do_profissional(conexao, crm, uf_crm):
     try:
         cursor.execute(
             """
-            SELECT e.codigo_especialidade, e.nome_especialidade, e.ativo
+            SELECT p.nome_prof, e.codigo_especialidade, e.nome_especialidade, e.ativo
             FROM profissional_especialidade AS pe
             JOIN especialidades AS e
                 ON e.codigo_especialidade = pe.codigo_especialidade
+            JOIN profissionais AS p
+                ON pe.crm = p.crm and pe.uf_crm = p.uf_crm
             WHERE pe.crm = %s AND pe.uf_crm = %s
             ORDER BY e.nome_especialidade
             """,
