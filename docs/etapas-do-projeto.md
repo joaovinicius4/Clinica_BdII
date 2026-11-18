@@ -20,7 +20,8 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 - [x] Detalhar as dez tabelas propostas e validar sua necessidade.
 - [x] Definir atributos, tipos, obrigatoriedade, valores padrão e unicidade.
 - [x] Definir chaves primárias, estrangeiras, cardinalidades e regras de exclusão.
-- [ ] Construir o diagrama no Workbench e o dicionário de dados.
+- [x] Desenhar as dez tabelas no Workbench e elaborar uma versão do dicionário de dados.
+- [ ] Revisar e finalizar o diagrama e o dicionário de dados, incluindo as correções pendentes.
 - [ ] Conferir se o modelo suporta os fluxos e relatórios.
 
 **Entrega:** modelo do banco, diagrama exportado e dicionário de dados.
@@ -30,10 +31,12 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 ## 3. Preparar o projeto e o ambiente
 
 - [x] Confirmar acesso ao MySQL local na porta informada, 3306.
-- [ ] Criar estrutura de backend, frontend e testes conforme a [arquitetura aprovada](arquitetura.md).
-- [ ] Configurar ambiente Python, dependências e variáveis de ambiente.
-- [ ] Configurar conexão com MySQL sem versionar credenciais.
-- [ ] Documentar instalação e execução local.
+- [x] Criar a estrutura inicial do backend por camadas e preparar um teste de banco.
+- [ ] Completar a estrutura do frontend e dos testes conforme a [arquitetura aprovada](arquitetura.md).
+- [x] Preparar dependências Python e configuração por variáveis de ambiente.
+- [x] Configurar e verificar uma conexão de leitura com MySQL sem versionar credenciais.
+- [x] Documentar instalação e execução local no README.
+- [ ] Conferir a instalação completa do backend em um ambiente novo seguindo o README.
 
 **Entrega:** estrutura inicial executável e instruções de configuração.
 
@@ -52,15 +55,21 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 5. Implementar os cadastros
 
-- [ ] Implementar cadastros de pacientes, profissionais, especialidades e consultórios.
-- [ ] Implementar vínculos entre profissionais e especialidades.
+- [x] Implementar e verificar os fluxos básicos do cadastro de pacientes, incluindo exclusão com e sem vínculos, conforme relato do usuário.
+- [x] Implementar em código os cadastros de profissionais e especialidades, com consulta, criação, alteração, inativação, reativação e exclusão.
+- [x] Implementar em código a consulta, criação e remoção de vínculos entre profissionais e especialidades, incluindo tratamento de vínculos usados por agendamentos.
+- [ ] Verificar os fluxos e erros dos cadastros de profissionais e especialidades e dos vínculos.
+- [x] Criar e verificar o schema de consultórios: número inteiro entre 0 e 255 e descrição opcional com até 100 caracteres.
+- [ ] Implementar e verificar repositório, serviço e rotas do cadastro de consultórios.
 - [ ] Oferecer consulta, alteração, inativação e exclusão quando permitida.
 - [ ] Validar dados obrigatórios, duplicidade e referências inexistentes.
-- [ ] Validar CPF de paciente na API pelo cálculo dos dígitos verificadores, incluindo formatos inválidos e sequências repetidas, e testar casos válidos e inválidos sem serviço externo.
+- [x] Implementar no schema de pacientes a validação dos dígitos verificadores do CPF, formatos e sequências repetidas, sem serviço externo.
+- [ ] Testar a validação de CPF com casos válidos e inválidos.
 - [ ] Revisar os CPFs fictícios existentes para compatibilidade com a validação antes de usá-los nos testes da API, preservando a integridade dos vínculos e as migrações já aplicadas.
-- [ ] Validar as siglas de UF na API, incluindo a UF do CRM, e testar valores válidos e inválidos.
+- [x] Implementar a validação e normalização da UF do CRM no cadastro de profissionais.
+- [ ] Testar siglas de UF válidas e inválidas na API e aplicar a validação a outros campos de UF, caso sejam incluídos.
 - [ ] Se municípios forem incluídos nos cadastros, definir fonte e identificadores padronizados, validar sua relação com a UF e testar as opções.
-- [ ] Testar manualmente as primeiras rotas com a documentação interativa do FastAPI ou com Postman, usando dados fictícios e um banco exclusivo de testes.
+- [x] Testar manualmente as primeiras rotas de pacientes com dados fictícios no schema separado de testes, conforme relato do usuário.
 
 **Entrega:** endpoints dos cadastros e consultas necessárias.
 
@@ -167,11 +176,13 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 ## Próxima ação
 
-Conferir a instalação do backend em um ambiente novo seguindo o README e, em seguida, implementar os cadastros. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
+Em 18/11/2026, o código já inclui rotas para pacientes, profissionais, especialidades e vínculos entre profissionais e especialidades. O schema de consultórios foi criado e verificado isoladamente; a próxima implementação é seu repositório, seguido de serviço, rotas e testes, incluindo a proteção contra exclusão quando houver agendamentos. A existência do código não comprova a verificação completa dos fluxos; confirmar o banco exclusivo antes dos testes que alteram dados.
 
-### Continuação do cadastro de profissionais
+Também falta conferir a instalação do backend em um ambiente novo seguindo o README. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
 
-A listagem foi implementada e o usuário confirmou o retorno de profissionais fictícios pela API. Para continuar o cadastro, seguir estes sete passos:
+### Registro anterior: continuação do cadastro de profissionais
+
+A listagem foi implementada e o usuário confirmou o retorno de profissionais fictícios pela API. A lista abaixo registra o planejamento anterior; os demais fluxos e vínculos já possuem código, mas ainda faltam evidências de verificação completa:
 
 1. Consultar um profissional por CRM e UF, com resposta 404 quando não existir.
 2. Cadastrar profissional usando o schema existente e tratar duplicidade de CRM e UF com resposta 409.
