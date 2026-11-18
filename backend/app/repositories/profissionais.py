@@ -1,3 +1,16 @@
+def bloquear_profissional(conexao, crm, uf_crm):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            "SELECT crm, uf_crm, ativo FROM profissionais "
+            "WHERE crm = %s AND uf_crm = %s FOR UPDATE",
+            (crm, uf_crm),
+        )
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
 def listar_profissionais(conexao):
     cursor = conexao.cursor(dictionary = True)
     try:
