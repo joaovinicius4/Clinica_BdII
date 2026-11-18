@@ -19,6 +19,34 @@ def listar_disponibilidades(conexao, crm, uf_crm):
     finally:
         cursor.close()
 
+def buscar_sobreposicao(
+    conexao, crm, uf_crm, disponibilidade, faixa_ignorada=None
+):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        sql = """
+            SELECT dia_semana,
+                TIME_FORMAT(hora_inicio, '%H:%i:%S') AS hora_inicio,
+                TIME_FORMAT(hora_fim, '%H:%i:%S') AS hora_fim
+            FROM disponibilidade
+            WHERE crm = %s AND uf_crm = %s AND dia_semana = %s
+              AND hora_inicio < %s AND hora_fim > %s
+        """
+        parametros = (
+            crm, uf_crm, disponibilidade.dia_semana,
+            disponibilidade.hora_fim, disponibilidade.hora_inicio,
+        )
+        if faixa_ignorada is not None:
+            sql += " AND NOT (dia_semana = %s AND hora_inicio = %s)"
+            parametros += faixa_ignorada
+        # Leitura corrente depois de adquirir o bloqueio do profissional.
+        sql += " LIMIT 1 FOR UPDATE"
+        cursor.execute(sql, parametros)
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
 def inserir_disponibilidade(conexao, crm, uf_crm, disponibilidade):
     cursor = conexao.cursor()
     try:
