@@ -1,10 +1,12 @@
 from mysql.connector import IntegrityError, errorcode
 from app.database.conexao import criar_conexao
-from app.repositories.disponibilidade import (alterar_disponibilidade, buscar_disponibilidade,
+from app.repositories.disponibilidade import (alterar_disponibilidade, buscar_disponibilidade, buscar_sobreposicao,
 excluir_disponibilidade,inserir_disponibilidade, listar_disponibilidades,)
-from app.repositories.profissionais import buscar_profissional
+from app.repositories.profissionais import bloquear_profissional, buscar_profissional
 
 class DisponibilidadeDuplicadaError(Exception):
+    pass
+class DisponibilidadeSobrepostaError(Exception):
     pass
 class ProfissionalNaoEncontradoError(Exception):
     pass
@@ -30,8 +32,16 @@ def consultar_disponibilidade(crm, uf_crm, dia_semana, hora_inicio):
 def cadastrar_disponibilidade(crm, uf_crm, disponibilidade):
     conexao = criar_conexao()
     try:
-        if buscar_profissional(conexao, crm, uf_crm) is None:
+        conexao.start_transaction()
+        if bloquear_profissional(conexao, crm, uf_crm) is None:
             raise ProfissionalNaoEncontradoError()
+        if buscar_disponibilidade(
+            conexao, crm, uf_crm,
+            disponibilidade.dia_semana, disponibilidade.hora_inicio,
+        ) is not None:
+            raise DisponibilidadeDuplicadaError()
+        if buscar_sobreposicao(conexao, crm, uf_crm, disponibilidade) is not None:
+            raise DisponibilidadeSobrepostaError()
         inserir_disponibilidade(conexao, crm, uf_crm, disponibilidade)
         conexao.commit()
     except IntegrityError as erro:
@@ -50,11 +60,19 @@ def cadastrar_disponibilidade(crm, uf_crm, disponibilidade):
 def alterar_dados(crm, uf_crm, dia_semana, hora_inicio, disponibilidade):
     conexao = criar_conexao()
     try:
+        conexao.start_transaction()
+        if bloquear_profissional(conexao, crm, uf_crm) is None:
+            raise ProfissionalNaoEncontradoError()
         if buscar_disponibilidade(
             conexao, crm, uf_crm, dia_semana, hora_inicio
         ) is None:
             conexao.rollback()
             return None
+        if buscar_sobreposicao(
+            conexao, crm, uf_crm, disponibilidade,
+            faixa_ignorada=(dia_semana, hora_inicio),
+        ) is not None:
+            raise DisponibilidadeSobrepostaError()
         alterar_disponibilidade(
             conexao, crm, uf_crm, dia_semana, hora_inicio, disponibilidade
         )
@@ -81,6 +99,9 @@ def alterar_dados(crm, uf_crm, dia_semana, hora_inicio, disponibilidade):
 def excluir(crm, uf_crm, dia_semana, hora_inicio):
     conexao = criar_conexao()
     try:
+        conexao.start_transaction()
+        if bloquear_profissional(conexao, crm, uf_crm) is None:
+            raise ProfissionalNaoEncontradoError()
         quantidade = excluir_disponibilidade(
             conexao, crm, uf_crm, dia_semana, hora_inicio
         )

@@ -44,6 +44,10 @@ O projeto será desenvolvido do zero. O projeto antigo de agendamento não será
 12. Quando um cadastro ou filtro solicitar estado, a interface deve oferecer uma lista de UFs válidas, exibindo o nome completo e a sigla (por exemplo, São Paulo — SP). A API deve aceitar apenas siglas válidas e o valor armazenado deve ser padronizado. Isso inclui a UF do CRM do profissional.
 13. Quando houver campo de município, a interface deve oferecer opções padronizadas correspondentes à UF escolhida, em vez de aceitar nome livre. A API deve validar a relação entre município e UF. Definir uma fonte confiável e identificadores estáveis antes de implementar; a pesquisa por texto pode ajudar a encontrar uma opção, mas o valor final deve ser selecionado da lista.
 
+## Disponibilidade semanal
+
+As faixas de um mesmo profissional no mesmo dia da semana não podem se sobrepor. Faixas consecutivas são permitidas. A alteração desconsidera a própria faixa na busca de conflitos. Os horários são normalizados como `HH:MM:SS`, com `24:00:00` permitido apenas como fim. A transação bloqueia o profissional antes de verificar e gravar a disponibilidade; todos os caminhos de escrita da disponibilidade devem seguir esse protocolo. A proteção de consultas existentes contra mudanças de disponibilidade ainda depende de implementação.
+
 ## Estrutura inicial do banco
 
 Esta lista é uma proposta lógica. Campos, tipos, chaves e restrições serão detalhados na modelagem.
