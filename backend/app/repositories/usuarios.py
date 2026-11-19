@@ -10,7 +10,7 @@ def listar_usuarios(conexao):
 def bloquear_usuarios(conexao):
     cursor = conexao.cursor(dictionary=True)
     try:
-        cursor.execute("SELECT login, ativo FROM usuarios ORDER BY login FOR UPDATE")
+        cursor.execute("SELECT login, ativo, senha_hash FROM usuarios ORDER BY login FOR UPDATE")
         return cursor.fetchall()
     finally:
         cursor.close()
@@ -42,6 +42,18 @@ def buscar_usuario_para_autenticacao(conexao, login):
     try:
         cursor.execute(
             "SELECT login, nome_usuario, senha_hash, ativo FROM usuarios WHERE login = %s",
+            (login,),
+        )
+        return cursor.fetchone()
+    finally:
+        cursor.close()
+
+
+def bloquear_usuario_para_autenticacao(conexao, login):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            "SELECT login, nome_usuario, senha_hash, ativo FROM usuarios WHERE login = %s FOR UPDATE",
             (login,),
         )
         return cursor.fetchone()
