@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 class BloqueioCriacao(BaseModel):
     inicio_bloqueio: datetime
     fim_bloqueio: datetime
-    motivo: str = Field(min_length=1, max_length=100)
+    motivo: str = Field(min_length=1, max_length=60)
 
     @field_validator("inicio_bloqueio", "fim_bloqueio")
     @classmethod

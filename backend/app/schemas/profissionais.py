@@ -17,9 +17,9 @@ def validar_uf(valor: str) -> str:
 
 
 class ProfissionalDados(BaseModel):
-    nome_prof: str = Field(min_length=1, max_length=100)
+    nome_prof: str = Field(min_length=1, max_length=60)
     telefone: str = Field(min_length=1, max_length=14)
-    email: str | None = Field(default=None, min_length=1, max_length=100)
+    email: str | None = Field(default=None, min_length=1, max_length=60)
     duracao_consulta: int = Field(ge=1, le=255, strict=True)
 
     @field_validator("nome_prof", "email", mode="before")
