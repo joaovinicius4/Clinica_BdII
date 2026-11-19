@@ -46,7 +46,11 @@ O projeto será desenvolvido do zero. O projeto antigo de agendamento não será
 
 ## Disponibilidade semanal
 
-As faixas de um mesmo profissional no mesmo dia da semana não podem se sobrepor. Faixas consecutivas são permitidas. A alteração desconsidera a própria faixa na busca de conflitos. Os horários são normalizados como `HH:MM:SS`, com `24:00:00` permitido apenas como fim. A transação bloqueia o profissional antes de verificar e gravar a disponibilidade; todos os caminhos de escrita da disponibilidade devem seguir esse protocolo. A proteção de consultas existentes contra mudanças de disponibilidade ainda depende de implementação.
+As faixas de um mesmo profissional no mesmo dia da semana não podem se sobrepor. Faixas consecutivas são permitidas. A alteração desconsidera a própria faixa na busca de conflitos. Os horários são normalizados como `HH:MM:SS`, com `24:00:00` permitido apenas como fim. A transação bloqueia o profissional antes de verificar e gravar a disponibilidade; todos os caminhos de escrita da disponibilidade devem seguir esse protocolo.
+
+Alterar ou excluir uma faixa é impedido quando a mudança retira a cobertura completa de uma consulta agendada ou confirmada cujo fim ainda não passou, incluindo consultas em andamento. O instante de referência usa America/Sao_Paulo. A cobertura considera a união das faixas consecutivas, inclusive na passagem pela meia-noite; intervalos com lacunas não cobrem a consulta. Consultas canceladas, realizadas ou com falta não impedem a mudança. Consultas que já estavam sem cobertura não bloqueiam uma operação independente; esta proteção impede a perda de cobertura existente, sem reparar inconsistências anteriores.
+
+A verificação ocorre antes da escrita, na mesma conexão e transação, após bloquear o profissional, e faz leitura corrente com bloqueio dos agendamentos considerados. Em conflito, o serviço lança `DisponibilidadeComConsultasError`, informa o código da consulta e desfaz a transação. Os futuros serviços de agendamento, reagendamento e alteração de situação devem adquirir primeiro o mesmo bloqueio do profissional para coordenar suas escritas com a disponibilidade. Implementação presente no serviço; testes e tradução do erro em resposta HTTP ainda pendentes.
 
 ## Estrutura inicial do banco
 
@@ -85,7 +89,7 @@ As fórmulas das taxas e o significado de cada contagem serão definidos antes d
 - Campos, obrigatoriedade e unicidade dos cadastros.
 - Necessidade de campos de endereço e município nos cadastros; o modelo atual não contém município. Se forem incluídos, definir fonte de dados e estrutura antes de criar nova migração.
 - Transições permitidas entre situações de consulta e regras para datas passadas.
-- Efeito da alteração da disponibilidade ou criação de bloqueios sobre consultas já marcadas.
+- Efeito da criação de bloqueios sobre consultas já marcadas; a regra de alteração e exclusão de disponibilidade está definida acima.
 - Caso futuramente se permita trocar profissional, especialidade ou sala no reagendamento, ampliar o histórico antes de implementar essa mudança.
 - Organização visual das telas.
 - Integrantes e distribuição de responsabilidades da equipe.
