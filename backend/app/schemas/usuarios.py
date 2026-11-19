@@ -37,3 +37,13 @@ class UsuarioNovaSenha(BaseModel):
         if not valor.get_secret_value().strip():
             raise ValueError("Senha não pode conter apenas espaços")
         return valor
+
+
+class UsuarioLogin(BaseModel):
+    login: str = Field(min_length=1, max_length=50)
+    senha: SecretStr = Field(min_length=1, max_length=128, repr=False)
+
+    @field_validator("login", mode="before")
+    @classmethod
+    def remover_espacos_login(cls, valor):
+        return valor.strip() if isinstance(valor, str) else valor

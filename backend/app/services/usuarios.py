@@ -12,8 +12,6 @@ class UsuarioDuplicadoError(Exception):
     pass
 class UltimoUsuarioAtivoError(Exception):
     pass
-
-
 class InicializacaoIndisponivelError(Exception):
     pass
 
@@ -29,7 +27,8 @@ def autenticar_usuario(login, senha):
         return None
     if not verificar_senha(senha, usuario["senha_hash"]):
         return None
-    return UsuarioResposta(login=usuario["login"], nome_usuario=usuario["nome_usuario"], ativo=True)
+    return (UsuarioResposta(login=usuario["login"], nome_usuario=usuario["nome_usuario"], ativo=True),
+            usuario["senha_hash"])
 
 
 def cadastrar_primeiro_usuario(usuario):
