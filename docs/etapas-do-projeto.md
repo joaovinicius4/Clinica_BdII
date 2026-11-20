@@ -77,6 +77,9 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 6. Implementar a agenda
 
+- [x] Criar e verificar os schemas iniciais de criação e resposta de agendamentos, incluindo limites, normalização e formato de data local. As regras de negócio dependem do serviço.
+- [x] Verificar inserção e busca por código do repositório de agendamentos no MySQL exclusivo de testes; a listagem permanece sem verificação de integração.
+- [ ] Concluir a verificação do serviço inicial de agendamento. Em 20/11/2026, testes em MySQL 9.6 isolado na porta 13327 e banco novo `bdii_test_agenda_e61a22b40609` verificaram duração, conflitos, cadastros inativos, vínculo, indisponibilidade, bloqueio, cancelamento, rollback e duas reservas concorrentes para cada recurso. Ainda faltam outros limites e interações concorrentes com alterações de disponibilidade, bloqueios e cadastros; não foram criadas rotas.
 - [ ] Implementar disponibilidade semanal e bloqueios excepcionais.
 - [ ] Implementar agendamento e consulta da agenda.
 - [ ] Implementar confirmação, cancelamento, realização e falta.
@@ -175,6 +178,8 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 | 21/11 a 22/11 | Ensaio e margem para ajustes |
 
 ## Próxima ação
+
+Em 20/11/2026, o teste `backend/tests/verificar_agendamentos.py` criou banco novo na instância MySQL exclusiva `tmp/mysql-agenda-validacao`, porta 13327, e preservou os dados; o servidor foi encerrado. O teste valida porta e diretório antes de criar qualquer banco. A dependência `tzdata`, já declarada em `backend/requirements.txt`, foi instalada no `.venv` e o teste foi repetido sem configuração temporária de fuso. Nenhuma rota foi criada. Repetir e ampliar os testes antes de considerar toda a concorrência concluída.
 
 Em 18/11/2026, pacientes, profissionais, especialidades, consultórios e vínculos já possuem suas camadas implementadas. Disponibilidade possui schema, repositório e serviço. Foi acrescentada `listar_consultas_futuras` e a proteção transacional contra perda de cobertura de consultas agendadas ou confirmadas, futuras ou em andamento, ao alterar ou excluir faixas, conforme a regra no escopo. A próxima implementação é criar as rotas de disponibilidade e tratar o novo erro de conflito; o registro do router no `main.py` também permanece pendente. Nenhuma rota nem o `main.py` foi alterado nesta entrega. Foi acrescentada a dependência `tzdata` para os dados de fuso horário no Windows; atualizar o ambiente com as dependências do backend antes de usar a proteção.
 

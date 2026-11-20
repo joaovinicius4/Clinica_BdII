@@ -30,6 +30,30 @@ O projeto será desenvolvido do zero. O projeto antigo de agendamento não será
 
 ## Regras de negócio aprovadas
 
+Ao criar um agendamento, a duração cadastrada para o profissional é o valor padrão, mas a recepção pode informar uma duração diferente para aquela consulta. O horário de término é calculado somando essa duração ao início. Alterações posteriores na duração padrão do profissional não modificam os horários dos agendamentos já existentes. Disponibilidade, bloqueios e conflitos devem ser verificados para todo o intervalo da consulta.
+
+A duração informada deve ser de 1 a 1.440 minutos (24 horas), inclusive.
+
+Um novo agendamento deve ter horário de início posterior ao momento da criação, considerando o horário local da clínica, `America/Sao_Paulo`.
+
+Ao reagendar, o novo horário de início também deve ser posterior ao momento da alteração, considerando o mesmo fuso horário.
+
+Transições de situação permitidas:
+
+- `agendado` pode passar para `confirmado`, `cancelado`, `realizado` ou `falta`.
+- `confirmado` pode passar para `cancelado`, `realizado` ou `falta`.
+- `cancelado`, `realizado` e `falta` são situações finais, sem transições para outras situações.
+
+Uma consulta só pode ser marcada como `realizado` ou `falta` a partir do seu horário de início, considerando o horário local da clínica.
+
+A confirmação e o cancelamento são permitidos somente antes do início da consulta, considerando o horário local da clínica.
+
+Após cancelamento ou falta, uma consulta em outra data é registrada como um novo agendamento. O registro anterior mantém sua situação para preservar o histórico e apoiar os relatórios.
+
+O reagendamento da mesma consulta é permitido nas situações `agendado` e `confirmado`, antes do início da consulta original. Ao reagendar uma consulta confirmada, sua situação volta para `agendado`, para que o novo horário seja confirmado.
+
+No reagendamento, o novo término é calculado preservando a duração da consulta existente, inclusive quando diferente do padrão do profissional. O histórico preserva os horários anteriores e os novos.
+
 1. Cada agendamento identifica paciente, profissional, especialidade e consultório.
 2. A especialidade escolhida deve estar vinculada ao profissional.
 3. O intervalo completo da consulta deve respeitar a disponibilidade do profissional e seus bloqueios.
