@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Pacientes } from './Pacientes'
+import { Cadastros } from './Cadastros'
 
 type DashboardProps = { nome: string; onSair: () => void; erro: string; onSessaoExpirada: () => void }
 
@@ -26,7 +27,7 @@ const indicadores = [
 ]
 
 export function Dashboard({ nome, onSair, erro, onSessaoExpirada }: DashboardProps) {
-  const [pagina, setPagina] = useState<'inicio' | 'pacientes'>('inicio')
+  const [pagina, setPagina] = useState<'inicio' | 'pacientes' | 'profissionais' | 'especialidades' | 'consultorios'>('inicio')
   const hoje = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date())
   return (
     <main className="app-shell">
@@ -34,7 +35,7 @@ export function Dashboard({ nome, onSair, erro, onSessaoExpirada }: DashboardPro
         <div className="sidebar-brand"><Icone tipo="logo" /><span>Clínica<span>Vida</span></span></div>
         <nav aria-label="Menu principal" className="sidebar-nav">
           {itens.map(([tipo, texto]) => (
-            <button key={tipo} className={`nav-item ${pagina === tipo ? 'active' : ''}`} type="button" disabled={tipo !== 'inicio' && tipo !== 'pacientes'} aria-current={pagina === tipo ? 'page' : undefined} onClick={() => { if (tipo === 'inicio' || tipo === 'pacientes') setPagina(tipo) }} title={tipo !== 'inicio' && tipo !== 'pacientes' ? 'Tela ainda não disponível' : undefined}>
+            <button key={tipo} className={`nav-item ${pagina === tipo ? 'active' : ''}`} type="button" disabled={tipo === 'agenda'} aria-current={pagina === tipo ? 'page' : undefined} onClick={() => { if (tipo === 'inicio' || tipo === 'pacientes' || tipo === 'profissionais' || tipo === 'especialidades' || tipo === 'consultorios') setPagina(tipo) }} title={tipo === 'agenda' ? 'Tela ainda não disponível' : undefined}>
               <Icone tipo={tipo} /><span>{texto}</span>
             </button>
           ))}
@@ -46,7 +47,7 @@ export function Dashboard({ nome, onSair, erro, onSessaoExpirada }: DashboardPro
           <div className="account"><span>{nome}</span><button className="account-button" disabled title="Tela ainda não disponível">Minha conta</button><button className="logout-button" onClick={onSair}>Sair</button></div>
         </header>
         {erro && <div className="dashboard-error" role="alert">{erro}</div>}
-        {pagina === 'pacientes' ? <Pacientes onSessaoExpirada={onSessaoExpirada} /> : <div className="dashboard-content">
+        {pagina === 'pacientes' ? <Pacientes onSessaoExpirada={onSessaoExpirada} /> : pagina !== 'inicio' ? <Cadastros key={pagina} tipo={pagina} onSessaoExpirada={onSessaoExpirada} /> : <div className="dashboard-content">
           <div className="page-heading"><div><h1>Visão geral</h1><p>{hoje}</p></div><button className="new-appointment" disabled title="Agendamentos ainda não disponíveis">+ Novo agendamento</button></div>
           <section className="stats" aria-label="Resumo de consultas">
             {indicadores.map(([titulo, legenda]) => <div className="stat-card" key={titulo}><span>{titulo}</span><strong>—</strong><small>{legenda}</small></div>)}
