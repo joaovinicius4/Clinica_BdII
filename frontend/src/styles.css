@@ -25,7 +25,7 @@ input {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 35.5% 64.5%;
-  background: linear-gradient(155deg, #014b30 0%, #009b74 70%, #1cc399 100%);
+  background: linear-gradient(155deg, #015536 0%, #009b74 70%, #72ffdc 100%);
 }
 .welcome {
   min-height: 100vh;
