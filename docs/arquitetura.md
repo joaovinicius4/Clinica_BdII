@@ -88,6 +88,8 @@ Exemplo: reagendar exige validar o novo intervalo, atualizar o agendamento e ins
 
 Uma transação, por si só, não impede duas reservas simultâneas do mesmo horário. A implementação deve definir uma estratégia de bloqueio ou serialização no MySQL e testá-la com requisições concorrentes.
 
+Na criação, o serviço bloqueia, nessa ordem, profissional, paciente, consultório, especialidade e vínculo antes de consultar conflitos e gravar. O reagendamento segue a mesma ordem e depois bloqueia o agendamento; a alteração de situação bloqueia primeiro o profissional e depois o agendamento. Essas operações usam a mesma conexão até o commit ou rollback. Reagendamento e alteração de situação usam `READ COMMITTED` para que as leituras depois da espera pelos bloqueios reflitam alterações já confirmadas. Os caminhos futuros de escrita devem respeitar o protocolo; testes adicionais de concorrência ainda são necessários.
+
 ## Por que essa arquitetura
 
 - Uma única aplicação de backend simplifica instalação, execução, testes e apresentação.

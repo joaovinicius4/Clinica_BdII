@@ -77,6 +77,13 @@ Marcar uma etapa como concluída somente quando sua entrega e seus critérios es
 
 ## 6. Implementar a agenda
 
+- [x] Criar e verificar os schemas iniciais de criação e resposta de agendamentos, incluindo limites, normalização e formato de data local. As regras de negócio dependem do serviço.
+- [x] Verificar inserção e busca por código do repositório de agendamentos no MySQL exclusivo de testes; a listagem permanece sem verificação de integração.
+- [ ] Concluir a verificação do serviço inicial de agendamento. Em 20/11/2026, testes em MySQL 9.6 isolado na porta 13327 e banco novo `bdii_test_agenda_e61a22b40609` verificaram duração, conflitos, cadastros inativos, vínculo, indisponibilidade, bloqueio, cancelamento, rollback e duas reservas concorrentes para cada recurso. A cobertura foi ampliada conforme o item seguinte; continuam pendentes outros cenários.
+- [x] Ampliar testes de criação no MySQL isolado `bdii_test_agenda_083c32d68917`: disputas nas duas ordens com remoção de disponibilidade e criação de bloqueio; inativação de paciente, profissional, consultório e especialidade antes da reserva; durações de 1 e 1.440 minutos, valores fora do limite, passagem da meia-noite e lacuna de disponibilidade. Foram conferidas as gravações no banco. Outros tipos de alterações e concorrência em reagendamento continuam pendentes.
+- [x] Implementar as rotas de criação e listagem de agendamentos, protegidas por autenticação, e verificar autoria pela sessão, validação e respostas de erro. As rotas foram exercitadas também com MySQL isolado; permanecem cenários adicionais a verificar.
+- [x] Verificar manualmente GET e POST de agendamentos, conforme relato do usuário. A verificação de todos os erros e cenários concorrentes continua pendente.
+- [ ] Concluir a verificação das rotas de situações, reagendamento e histórico. Em 20/11/2026, requisições ASGI com autenticação e MySQL isolado `bdii_test_agenda_87fff70f33b8` verificaram os fluxos, erros e histórico, inclusive rejeição de reagendamento conflitante. Teste do serviço verificou rollback quando a gravação do histórico falha. Permanecem cenários adicionais de limites e concorrência e testes pelo navegador.
 - [ ] Implementar disponibilidade semanal e bloqueios excepcionais.
 - [ ] Implementar agendamento e consulta da agenda.
 - [ ] Implementar confirmação, cancelamento, realização e falta.
@@ -116,6 +123,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 
 ## 9. Construir os relatórios
 
+- [ ] Verificar no navegador a área de histórico geral implementada com filtros de período, paciente, profissional, especialidade e situação e totais de realizadas, canceladas e faltas. A interface usa os dados das APIs existentes e calcula a filtragem no navegador; compilação concluída, verificação visual e funcional ainda pendente.
 - [ ] Definir contagens, denominadores das taxas e tratamento das situações.
 - [ ] Implementar agenda por dia e profissional.
 - [ ] Implementar atendimentos por especialidade.
@@ -176,7 +184,11 @@ Planejamento elaborado em 29/10/2026. A data de apresentação indicada no enunc
 
 ## Próxima ação
 
-Em 18/11/2026, o código já inclui rotas para pacientes, profissionais, especialidades e vínculos entre profissionais e especialidades. O schema de consultórios foi criado e verificado isoladamente; a próxima implementação é seu repositório, seguido de serviço, rotas e testes, incluindo a proteção contra exclusão quando houver agendamentos. A existência do código não comprova a verificação completa dos fluxos; confirmar o banco exclusivo antes dos testes que alteram dados.
+Em 20/11/2026, o teste `backend/tests/verificar_agendamentos.py` criou banco novo na instância MySQL exclusiva `tmp/mysql-agenda-validacao`, porta 13327, e preservou os dados; o servidor foi encerrado. O teste valida porta e diretório antes de criar qualquer banco. A dependência `tzdata`, já declarada em `backend/requirements.txt`, foi instalada no `.venv`. Requisições ASGI passaram pela autenticação, rotas e MySQL isolado; não foram testes pelo navegador. Ampliar os testes antes de considerar toda a concorrência concluída.
+
+Em 18/11/2026, pacientes, profissionais, especialidades, consultórios e vínculos já possuem suas camadas implementadas. Disponibilidade possui schema, repositório e serviço. Foi acrescentada `listar_consultas_futuras` e a proteção transacional contra perda de cobertura de consultas agendadas ou confirmadas, futuras ou em andamento, ao alterar ou excluir faixas, conforme a regra no escopo. A próxima implementação é criar as rotas de disponibilidade e tratar o novo erro de conflito; o registro do router no `main.py` também permanece pendente. Nenhuma rota nem o `main.py` foi alterado nesta entrega. Foi acrescentada a dependência `tzdata` para os dados de fuso horário no Windows; atualizar o ambiente com as dependências do backend antes de usar a proteção.
+
+Por solicitação do usuário, não foram executados testes nesta entrega. A implementação e as regras foram inspecionadas no diff, sem acessar MySQL. Permanecem pendentes testes dos serviços, cobertura de limites e concorrência, além da verificação completa dos cadastros ainda sem evidências. A existência do código não comprova funcionamento; confirmar servidor e banco exclusivo antes de testes que alterem dados. Bloqueios, usuários e autenticação, agendamentos e situações, reagendamento e histórico, relatórios e integração seguem pendentes.
 
 Também falta conferir a instalação do backend em um ambiente novo seguindo o README. O backup local foi restaurado e conferido em schema separado conforme o [registro da conferência](conferencia-banco-local.md). Antes de fechar a etapa 2, conferir o diagrama com o dicionário e os fluxos/relatórios finais. O modelo Workbench está disponível localmente, mas não é versionado.
 

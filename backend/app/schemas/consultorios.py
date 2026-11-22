@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class ConsultorioDados(BaseModel):
-    descricao: str | None = Field(default=None, max_length=100)
+    descricao: str | None = Field(default=None, max_length=60)
 
     @field_validator("descricao", mode="before")
     @classmethod

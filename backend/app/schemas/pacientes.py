@@ -4,10 +4,10 @@ from pydantic import BaseModel, Field, field_validator
 from app.schemas.validacoes import normalizar_telefone
 
 class PacienteDados(BaseModel):
-    nome_paciente: str = Field(min_length=1, max_length=100)
+    nome_paciente: str = Field(min_length=1, max_length=60)
     data_nascimento: date
     telefone: str = Field(min_length=1, max_length=14)
-    email: str | None = Field(default=None, min_length=1, max_length=100)
+    email: str | None = Field(default=None, min_length=1, max_length=60)
 
     @field_validator("nome_paciente", "email", mode="before")
     @classmethod

@@ -1,3 +1,23 @@
+def listar_consultas_futuras(conexao, crm, uf_crm, agora):
+    cursor = conexao.cursor(dictionary=True)
+    try:
+        cursor.execute(
+            """
+            SELECT codigo_agendamento, inicio_consulta, fim_consulta
+            FROM agendamentos
+            WHERE crm = %s AND uf_crm = %s
+              AND situacao IN ('agendado', 'confirmado')
+              AND fim_consulta > %s
+            ORDER BY inicio_consulta, codigo_agendamento
+            FOR UPDATE
+            """,
+            (crm, uf_crm, agora),
+        )
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+
+
 def listar_disponibilidades(conexao, crm, uf_crm):
     cursor = conexao.cursor(dictionary=True)
     try:
