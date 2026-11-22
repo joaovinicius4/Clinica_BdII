@@ -95,6 +95,8 @@ Esta lista é uma proposta lógica. Campos, tipos, chaves e restrições serão 
 
 ## Relatórios previstos
 
+O histórico geral apresenta agendamentos pelo início atual da consulta, com filtros opcionais de data inicial e final inclusivas, paciente, profissional, especialidade e situação. Os totais de consultas, realizadas, canceladas e faltas consideram os mesmos filtros da lista. Reagendamentos anteriores continuam disponíveis no histórico individual. As contagens refletem a situação atual, não um histórico das mudanças de situação.
+
 - Agenda por dia e profissional.
 - Quantidade de atendimentos por especialidade.
 - Taxas de cancelamento e falta por período.

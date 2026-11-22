@@ -123,6 +123,7 @@ Esta etapa será desenvolvida junto com a agenda; as regras não ficam adiadas p
 
 ## 9. Construir os relatórios
 
+- [ ] Verificar no navegador a área de histórico geral implementada com filtros de período, paciente, profissional, especialidade e situação e totais de realizadas, canceladas e faltas. A interface usa os dados das APIs existentes e calcula a filtragem no navegador; compilação concluída, verificação visual e funcional ainda pendente.
 - [ ] Definir contagens, denominadores das taxas e tratamento das situações.
 - [ ] Implementar agenda por dia e profissional.
 - [ ] Implementar atendimentos por especialidade.

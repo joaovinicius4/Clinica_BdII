@@ -928,3 +928,12 @@ input {
 .consulta-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
 .historico-lista { margin-top: 22px; color: #51665a; font-size: .82rem; line-height: 1.6; }
 .historico-lista h3 { color: #253a30; font-size: .94rem; }
+
+.relatorio-filtros { margin-bottom: 20px; }
+.relatorio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 4px 19px 20px; }
+.relatorio-grid label { display: flex; min-width: 0; flex-direction: column; gap: 7px; font-size: .76rem; color: #617469; }
+.relatorio-grid input, .relatorio-grid select { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid #dce5df; border-radius: 6px; background: #fff; color: #42594d; font-size: .82rem; }
+.relatorio-grid input[aria-invalid="true"] { border-color: #a43b37; }
+.relatorio-erro { margin: -8px 19px 18px; color: #a43b37; font-size: .8rem; }
+@media (max-width: 850px) { .relatorio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .relatorio-grid { grid-template-columns: 1fr; } .relatorio-filtros .agenda-header > div { flex-direction: column; gap: 4px; } }
