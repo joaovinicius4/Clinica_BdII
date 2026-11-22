@@ -46,7 +46,7 @@ def main():
     servidor.commit()
     os.environ.update(BDII_DB_HOST=HOST, BDII_DB_PORT=str(PORT), BDII_DB_USER="root", BDII_DB_PASSWORD="", BDII_DB_NAME=SCHEMA)
     from app.schemas.agendamentos import AgendamentoCriacao
-    from app.services.agendamentos import cadastrar_agendamento, ConflitoAgendamentoError, HorarioInvalidoError, ProfissionalIndisponivelError, CadastroIndisponivelError, VinculoInexistenteError
+    from app.services.agendamentos import cadastrar_agendamento, ConflitoAgendamentoError, HorarioInvalidoError, ProfissionalIndisponivelError, CadastroIndisponivelError, VinculoInexistenteError, TransicaoInvalidaError, alterar_situacao, reagendar, consultar_historico
 
     inicio = datetime.now().replace(hour=8, minute=0, second=0, microsecond=0) + timedelta(days=40)
     def criar(cpf, crm, sala, horario, duracao=None):
@@ -158,6 +158,100 @@ def main():
         cursor.execute("SELECT COUNT(*) FROM agendamentos WHERE inicio_consulta=%s", (horario,))
         assert cursor.fetchone()[0] == 1
         print("OK: reservas simultâneas —", campo)
+
+    horario_original = inicio + timedelta(days=12)
+    consulta = cadastrar_agendamento(criar(a, 'A', 1, horario_original, 90), 'teste')
+    codigo = consulta['codigo_agendamento']
+    assert alterar_situacao(codigo, 'confirmado')['situacao'] == 'confirmado'
+    try:
+        alterar_situacao(codigo, 'realizado')
+    except TransicaoInvalidaError:
+        pass
+    else:
+        raise AssertionError('Consulta futura marcada como realizada')
+    novo_inicio = horario_original + timedelta(days=1)
+    remarcado = reagendar(codigo, novo_inicio, 'teste')
+    assert remarcado['situacao'] == 'agendado'
+    assert remarcado['fim_consulta'] == novo_inicio + timedelta(minutes=90)
+    servidor.commit()
+    cursor.execute('SELECT inicio_anterior, inicio_novo, login_operador FROM historico_reagendamentos WHERE codigo_agendamento=%s', (codigo,))
+    assert cursor.fetchone() == (horario_original, novo_inicio, 'teste')
+    assert consultar_historico(codigo)[0]['login_operador'] == 'teste'
+    try:
+        reagendar(codigo, novo_inicio + timedelta(days=1), 'usuario_inexistente')
+    except mysql.connector.IntegrityError:
+        pass
+    else:
+        raise AssertionError('Histórico com operador inexistente foi aceito')
+    servidor.commit()
+    cursor.execute('SELECT inicio_consulta FROM agendamentos WHERE codigo_agendamento=%s', (codigo,))
+    assert cursor.fetchone()[0] == novo_inicio
+    cursor.execute('SELECT COUNT(*) FROM historico_reagendamentos WHERE codigo_agendamento=%s', (codigo,))
+    assert cursor.fetchone()[0] == 1
+    assert alterar_situacao(codigo, 'cancelado')['situacao'] == 'cancelado'
+    try:
+        alterar_situacao(codigo, 'confirmado')
+    except TransicaoInvalidaError:
+        pass
+    else:
+        raise AssertionError('Consulta cancelada foi confirmada')
+    print('OK: confirmação, reagendamento, histórico atômico e cancelamento')
+    for idx, situacao in enumerate(('realizado', 'falta')):
+        cursor.execute("INSERT INTO agendamentos (cpf_paciente,crm,uf_crm,codigo_especialidade,numero_consultorio,inicio_consulta,fim_consulta,login_criador) VALUES (%s,'A','SP',1,1,%s,%s,'teste')", (a, datetime(2020,1,1,8+idx), datetime(2020,1,1,8+idx,30)))
+        codigo_passado = cursor.lastrowid
+        servidor.commit()
+        assert alterar_situacao(codigo_passado, situacao)['situacao'] == situacao
+    print('OK: realização e falta após início')
+
+    # Requisições ASGI reais, sem substituir autenticação, serviço ou banco.
+    from app.core.senhas import gerar_hash_senha
+    from test_rotas_agendamentos import requisicao
+    senha_ficticia = 'senha_ficticia_para_teste'
+    cursor.execute('UPDATE usuarios SET senha_hash=%s WHERE login=%s', (gerar_hash_senha(senha_ficticia), 'teste'))
+    servidor.commit()
+    status, _, headers = requisicao('POST', {'login': 'teste', 'senha': senha_ficticia}, '/autenticacao/login', incluir_cabecalhos=True)
+    assert status == 200
+    cookie = next(valor.decode().split(';', 1)[0] for nome, valor in headers if nome.lower() == b'set-cookie')
+    assert requisicao('GET')[0] == 401
+    assert requisicao('POST', {'login': 'teste', 'senha': 'incorreta'}, '/autenticacao/login')[0] == 401
+    assert requisicao('GET', caminho='/agendamentos/65535', cookie=cookie)[0] == 404
+    horario_api = inicio + timedelta(days=20)
+    payload = {'cpf_paciente': a, 'crm': 'A', 'uf_crm': 'SP', 'codigo_especialidade': 1,
+               'numero_consultorio': 1, 'inicio_consulta': horario_api.isoformat(), 'duracao_minutos': 90}
+    assert requisicao('POST', payload | {'login_criador': 'outro'}, cookie=cookie)[0] == 422
+    status, criado = requisicao('POST', payload, cookie=cookie)
+    assert status == 201 and criado['login_criador'] == 'teste'
+    codigo_api = criado['codigo_agendamento']
+    assert requisicao('GET', caminho=f'/agendamentos/{codigo_api}', cookie=cookie)[1]['codigo_agendamento'] == codigo_api
+    assert any(item['codigo_agendamento'] == codigo_api for item in requisicao('GET', cookie=cookie)[1])
+    assert requisicao('POST', payload, cookie=cookie)[0] == 409
+    assert requisicao('PATCH', caminho=f'/agendamentos/{codigo_api}/realizar', cookie=cookie)[0] == 409
+    assert requisicao('PATCH', caminho=f'/agendamentos/{codigo_api}/confirmar', cookie=cookie)[1]['situacao'] == 'confirmado'
+    novo_api = horario_api + timedelta(days=1)
+    status, remarcado_api = requisicao('PATCH', {'inicio_consulta': novo_api.isoformat()}, f'/agendamentos/{codigo_api}/reagendar', cookie)
+    assert status == 200 and remarcado_api['situacao'] == 'agendado'
+    assert datetime.fromisoformat(remarcado_api['fim_consulta']) == novo_api + timedelta(minutes=90)
+    status, historico = requisicao('GET', caminho=f'/agendamentos/{codigo_api}/historico', cookie=cookie)
+    assert status == 200 and len(historico) == 1 and historico[0]['login_operador'] == 'teste'
+    horario_ocupado = novo_api + timedelta(days=1)
+    payload_ocupado = payload | {'inicio_consulta': horario_ocupado.isoformat()}
+    assert requisicao('POST', payload_ocupado, cookie=cookie)[0] == 201
+    assert requisicao('PATCH', {'inicio_consulta': horario_ocupado.isoformat()}, f'/agendamentos/{codigo_api}/reagendar', cookie)[0] == 409
+    assert requisicao('GET', caminho=f'/agendamentos/{codigo_api}', cookie=cookie)[1]['inicio_consulta'] == novo_api.isoformat()
+    assert len(requisicao('GET', caminho=f'/agendamentos/{codigo_api}/historico', cookie=cookie)[1]) == 1
+    assert requisicao('PATCH', caminho=f'/agendamentos/{codigo_api}/cancelar', cookie=cookie)[1]['situacao'] == 'cancelado'
+    assert requisicao('PATCH', caminho=f'/agendamentos/{codigo_api}/confirmar', cookie=cookie)[0] == 409
+    assert requisicao('PATCH', {'inicio_consulta': (novo_api + timedelta(days=1)).isoformat()}, f'/agendamentos/{codigo_api}/reagendar', cookie)[0] == 409
+    print('OK: autenticação, criação, listagem, erros, situação, reagendamento e histórico pelas rotas com MySQL')
+    for idx, situacao in enumerate(('realizar', 'falta')):
+        cursor.execute("INSERT INTO agendamentos (cpf_paciente,crm,uf_crm,codigo_especialidade,numero_consultorio,inicio_consulta,fim_consulta,login_criador) VALUES (%s,'A','SP',1,1,%s,%s,'teste')", (a, datetime(2020,1,2,8+idx), datetime(2020,1,2,8+idx,30)))
+        codigo_passado = cursor.lastrowid
+        servidor.commit()
+        status, alterado = requisicao('PATCH', caminho=f'/agendamentos/{codigo_passado}/{situacao}', cookie=cookie)
+        assert status == 200 and alterado['situacao'] == ('realizado' if situacao == 'realizar' else 'falta')
+    print('OK: realização e falta pelas rotas após o início')
+    from cenarios_concorrencia_agenda import executar as executar_cenarios_concorrencia
+    executar_cenarios_concorrencia(cursor, servidor, inicio, criar, a)
     cursor.close()
     servidor.close()
     print("PASSOU; banco de testes preservado:", SCHEMA)

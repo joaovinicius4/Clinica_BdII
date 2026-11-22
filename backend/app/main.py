@@ -9,6 +9,7 @@ from app.routers.profissional_especialidade import router as profissional_especi
 from app.routers.consultorios import router as consultorios_router
 from app.routers.disponibilidade import router as disponibilidade_router
 from app.routers.bloqueios_profissionais import router as bloqueios_profissionais_router
+from app.routers.agendamentos import router as agendamentos_router
 
 app = FastAPI()
 app.include_router(autenticacao_router)
@@ -20,6 +21,7 @@ app.include_router(profissional_especialidade_router, dependencies=[Depends(usua
 app.include_router(consultorios_router, dependencies=[Depends(usuario_atual)])
 app.include_router(disponibilidade_router, dependencies=[Depends(usuario_atual)])
 app.include_router(bloqueios_profissionais_router, dependencies=[Depends(usuario_atual)])
+app.include_router(agendamentos_router, dependencies=[Depends(usuario_atual)])
 @app.get("/")
 def inicio():
     return {"mensagem": "API da clínica funcionando"}

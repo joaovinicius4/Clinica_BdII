@@ -49,3 +49,26 @@ class AgendamentoResposta(BaseModel):
     fim_consulta: datetime
     situacao: Literal["agendado", "confirmado", "realizado", "cancelado", "falta"]
     login_criador: str
+
+class ReagendamentoCriacao(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    inicio_consulta: datetime
+
+    @field_validator("inicio_consulta")
+    @classmethod
+    def validar_data_local(cls, valor: datetime) -> datetime:
+        if valor.utcoffset() is not None or valor.microsecond:
+            raise ValueError("Use data e hora local sem fuso e sem frações de segundo")
+        return valor
+
+
+class HistoricoReagendamentoResposta(BaseModel):
+    codigo_historico: int
+    codigo_agendamento: int
+    inicio_anterior: datetime
+    fim_anterior: datetime
+    inicio_novo: datetime
+    fim_novo: datetime
+    alterado_em: datetime
+    login_operador: str
