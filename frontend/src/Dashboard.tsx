@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Pacientes } from './Pacientes'
 import { Cadastros } from './Cadastros'
+import { Agenda } from './Agenda'
 
 type DashboardProps = { nome: string; onSair: () => void; erro: string; onSessaoExpirada: () => void }
 
@@ -21,21 +22,15 @@ const itens = [
   ['inicio', 'Início'], ['agenda', 'Agenda'], ['pacientes', 'Pacientes'],
   ['profissionais', 'Profissionais'], ['especialidades', 'Especialidades'], ['consultorios', 'Consultórios'],
 ]
-const indicadores = [
-  ['Consultas previstas', 'Agendadas para hoje'], ['Confirmadas', 'Consultas confirmadas'],
-  ['Realizadas', 'Atendimentos concluídos'], ['Canceladas', 'Consultas canceladas'],
-]
-
 export function Dashboard({ nome, onSair, erro, onSessaoExpirada }: DashboardProps) {
-  const [pagina, setPagina] = useState<'inicio' | 'pacientes' | 'profissionais' | 'especialidades' | 'consultorios'>('inicio')
-  const hoje = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date())
+  const [pagina, setPagina] = useState<'inicio' | 'agenda' | 'pacientes' | 'profissionais' | 'especialidades' | 'consultorios'>('inicio')
   return (
     <main className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand"><Icone tipo="logo" /><span>Clínica<span>Vida</span></span></div>
         <nav aria-label="Menu principal" className="sidebar-nav">
           {itens.map(([tipo, texto]) => (
-            <button key={tipo} className={`nav-item ${pagina === tipo ? 'active' : ''}`} type="button" disabled={tipo === 'agenda'} aria-current={pagina === tipo ? 'page' : undefined} onClick={() => { if (tipo === 'inicio' || tipo === 'pacientes' || tipo === 'profissionais' || tipo === 'especialidades' || tipo === 'consultorios') setPagina(tipo) }} title={tipo === 'agenda' ? 'Tela ainda não disponível' : undefined}>
+            <button key={tipo} className={`nav-item ${pagina === tipo ? 'active' : ''}`} type="button" aria-current={pagina === tipo ? 'page' : undefined} onClick={() => { if (tipo === 'inicio' || tipo === 'agenda' || tipo === 'pacientes' || tipo === 'profissionais' || tipo === 'especialidades' || tipo === 'consultorios') setPagina(tipo) }}>
               <Icone tipo={tipo} /><span>{texto}</span>
             </button>
           ))}
@@ -47,24 +42,7 @@ export function Dashboard({ nome, onSair, erro, onSessaoExpirada }: DashboardPro
           <div className="account"><span>{nome}</span><button className="account-button" disabled title="Tela ainda não disponível">Minha conta</button><button className="logout-button" onClick={onSair}>Sair</button></div>
         </header>
         {erro && <div className="dashboard-error" role="alert">{erro}</div>}
-        {pagina === 'pacientes' ? <Pacientes onSessaoExpirada={onSessaoExpirada} /> : pagina !== 'inicio' ? <Cadastros key={pagina} tipo={pagina} onSessaoExpirada={onSessaoExpirada} /> : <div className="dashboard-content">
-          <div className="page-heading"><div><h1>Visão geral</h1><p>{hoje}</p></div><button className="new-appointment" disabled title="Agendamentos ainda não disponíveis">+ Novo agendamento</button></div>
-          <section className="stats" aria-label="Resumo de consultas">
-            {indicadores.map(([titulo, legenda]) => <div className="stat-card" key={titulo}><span>{titulo}</span><strong>—</strong><small>{legenda}</small></div>)}
-          </section>
-          <section className="agenda-card" aria-labelledby="agenda-title">
-            <div className="agenda-header"><div><h2 id="agenda-title">Agenda do dia</h2><span>Indisponível</span></div><button disabled>Atualizar</button></div>
-            <div className="agenda-filters">
-              <label>Data <input type="date" disabled aria-label="Data" /></label><button disabled>Hoje</button>
-              <label>Buscar paciente<input type="search" placeholder="Nome ou CPF" disabled /></label>
-              <label>Profissional<select disabled><option>Todos os profissionais</option></select></label>
-              <label>Situação<select disabled><option>Todas as situações</option></select></label>
-            </div>
-            <div className="table-scroll"><table><thead><tr><th>Horário</th><th>Paciente</th><th>Profissional</th><th>Especialidade</th><th>Consultório</th><th>Situação</th><th>Ação</th></tr></thead><tbody><tr><td colSpan={7} className="empty-agenda"><strong>Agenda em preparação</strong><span>Os agendamentos estarão disponíveis nesta tela em breve.</span></td></tr></tbody></table></div>
-            <div className="table-footer"><span>Nenhuma consulta para exibir</span><div><button disabled>Anterior</button><button disabled>1</button><button disabled>Próxima</button></div></div>
-          </section>
-          <div className="dashboard-footer"><span>Horários no fuso de Brasília</span><span>Clínica Vida</span></div>
-        </div>}
+        {pagina === 'pacientes' ? <Pacientes onSessaoExpirada={onSessaoExpirada} /> : pagina === 'inicio' || pagina === 'agenda' ? <Agenda key={pagina} resumo={pagina === 'inicio'} onSessaoExpirada={onSessaoExpirada} /> : <Cadastros key={pagina} tipo={pagina} onSessaoExpirada={onSessaoExpirada} />}
       </div>
     </main>
   )

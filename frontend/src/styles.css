@@ -913,3 +913,18 @@ input {
     flex-direction: column;
   }
 }
+
+.agenda-lista td { padding: 15px 19px; font-size: .8rem; color: #42594d; }
+.agenda-lista tr:nth-child(even) { background: #f7faf8; }
+.agenda-link { border: 0; background: transparent; color: #087452; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.agenda-link:hover { text-decoration: underline; }
+.situacao { display: inline-block; padding: 5px 8px; border-radius: 5px; font-size: .72rem; font-weight: 650; }
+.situacao-agendado { background: #fff4d6; color: #89601a; }
+.situacao-confirmado { background: #e8f0ff; color: #315a91; }
+.situacao-realizado { background: #e8f6ee; color: #15744a; }
+.situacao-cancelado { background: #fff0ee; color: #a43b37; }
+.situacao-falta { background: #f3ecfa; color: #775091; }
+.consulta-detalhes { margin: 22px 0; color: #51665a; font-size: .85rem; line-height: 1.6; }
+.consulta-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.historico-lista { margin-top: 22px; color: #51665a; font-size: .82rem; line-height: 1.6; }
+.historico-lista h3 { color: #253a30; font-size: .94rem; }
